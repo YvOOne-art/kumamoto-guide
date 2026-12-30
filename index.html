@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#faf7f2" />
+  <meta name="theme-color" content="#fcf6e8" />
   <title>2027 九州熊本・西九州 12 日親子自駕手冊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -15,29 +15,69 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">🐻</div>
+        <!-- Mini Miffy & Kumamon Mascot Pair -->
+        <div class="brand-mascots" aria-hidden="true">
+          <!-- Cute Miffy-style Bunny -->
+          <svg viewBox="0 0 40 40">
+            <ellipse cx="14" cy="11" rx="4" ry="9" fill="#FFFFFF" stroke="#3C322A" stroke-width="2.2"/>
+            <ellipse cx="26" cy="11" rx="4" ry="9" fill="#FFFFFF" stroke="#3C322A" stroke-width="2.2"/>
+            <ellipse cx="20" cy="26" rx="13" ry="11" fill="#FFFFFF" stroke="#3C322A" stroke-width="2.2"/>
+            <circle cx="15" cy="25" r="1.7" fill="#3C322A"/>
+            <circle cx="25" cy="25" r="1.7" fill="#3C322A"/>
+            <path d="M18.2 28.2 L21.8 30.8 M21.8 28.2 L18.2 30.8" stroke="#3C322A" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="11.5" cy="28" r="2.2" fill="#F7A88C" opacity="0.7"/>
+            <circle cx="28.5" cy="28" r="2.2" fill="#F7A88C" opacity="0.7"/>
+          </svg>
+          <!-- Cute Kumamon-style Bear -->
+          <svg viewBox="0 0 40 40">
+            <circle cx="10" cy="11" r="4.8" fill="#2B2928"/>
+            <circle cx="30" cy="11" r="4.8" fill="#2B2928"/>
+            <ellipse cx="20" cy="23" rx="14.5" ry="13" fill="#2B2928"/>
+            <circle cx="14.5" cy="20" r="2.7" fill="#FFFFFF"/><circle cx="14.5" cy="20" r="1.3" fill="#2B2928"/>
+            <circle cx="25.5" cy="20" r="2.7" fill="#FFFFFF"/><circle cx="25.5" cy="20" r="1.3" fill="#2B2928"/>
+            <ellipse cx="20" cy="25.5" rx="5.2" ry="3.8" fill="#FFFFFF"/>
+            <ellipse cx="20" cy="24.2" rx="2" ry="1.3" fill="#2B2928"/>
+            <circle cx="10.5" cy="25.5" r="3.4" fill="#E63946"/>
+            <circle cx="29.5" cy="25.5" r="3.4" fill="#E63946"/>
+          </svg>
+        </div>
         <div class="brand-text">
-          <div class="brand-title">2027 熊本親子自駕手冊</div>
-          <div class="brand-sub">01/12–01/23｜15 人・4 組家庭</div>
+          <div class="brand-title">九州熊本親子手冊</div>
+          <div class="brand-sub">2027/01/12–01/23｜15 人</div>
         </div>
       </div>
 
       <!-- Tablet / Desktop Navigation -->
       <nav class="desktop-nav" aria-label="主要導覽">
         <button class="desktop-nav-btn active" data-action="switch-tab" data-tab="itinerary">📅 每日行程</button>
+        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="maps">🗺️ 園區地圖</button>
         <button class="desktop-nav-btn" data-action="switch-tab" data-tab="parking">🅿️ 找停車場</button>
-        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="htb">🐰 豪斯登堡</button>
-        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="overview">📋 總覽＆清單</button>
+        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="overview">📋 總覽清單</button>
       </nav>
 
-      <div class="header-actions">
-        <button class="clock-pill" id="clockBtn" data-action="open-sim" title="點擊可切換即時時間或模擬旅途中日期">
-          <span class="live-dot"></span>
-          <span>日本時間</span>
-        </button>
-      </div>
+      <button class="clock-pill" id="clockBtn" data-action="open-sim" title="點擊切換即時時間或模擬旅途中日期">
+        <span class="live-dot"></span>
+        <span>日本時間</span>
+      </button>
     </div>
   </header>
+
+  <!-- PINNED STICKY QUICK-JUMP BAR: 組別切換 ＋ 日期快速跳轉 ＋ 全部收合 -->
+  <div class="sticky-jump-bar" id="stickyJumpBar">
+    <div class="sticky-jump-inner">
+      <div class="jump-row-top">
+        <div class="team-filter-row" role="group" aria-label="選擇組別（不相關組別將直接隱藏）">
+          <button class="team-chip active" data-action="set-team" data-team="all">🐾 全部 15 人</button>
+          <button class="team-chip" data-action="set-team" data-team="shiba">🐕 柴犬組</button>
+          <button class="team-chip" data-action="set-team" data-team="monkey">🐒 猴子組</button>
+          <button class="team-chip" data-action="set-team" data-team="whale">🐳 鯨魚組</button>
+          <button class="team-chip" data-action="set-team" data-team="bear">🐻 小熊組</button>
+        </div>
+        <button class="collapse-all-btn" id="toggleAllCollapseBtn" data-action="toggle-all-collapse">📁 全部收合</button>
+      </div>
+      <div class="pinned-date-strip" id="pinnedDateStrip" aria-label="日期快速跳轉"></div>
+    </div>
+  </div>
 
   <!-- Simulation Mode Banner -->
   <div class="sim-bar" id="simBar" hidden>
@@ -51,72 +91,161 @@
   <main class="app-shell">
     <!-- TAB 1: ITINERARY -->
     <section class="view-panel active" id="view-itinerary">
+      <!-- Storybook Miffy × Kumamon Welcome Banner (參考 風格參考.png!) -->
+      <div class="storybook-banner">
+        <!-- Miffy Mascot SVG -->
+        <div class="mascot-box">
+          <svg viewBox="0 0 90 90" aria-label="米飛兔插畫">
+            <!-- Ears -->
+            <ellipse cx="33" cy="22" rx="8.5" ry="19" fill="#FFFFFF" stroke="#3C322A" stroke-width="3"/>
+            <ellipse cx="57" cy="22" rx="8.5" ry="19" fill="#FFFFFF" stroke="#3C322A" stroke-width="3"/>
+            <!-- Orange Dress -->
+            <path d="M24 84 L31 60 L59 60 L66 84 Z" fill="#EE6B2F" stroke="#3C322A" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Head -->
+            <ellipse cx="45" cy="48" rx="26" ry="21" fill="#FFFFFF" stroke="#3C322A" stroke-width="3"/>
+            <!-- Eyes -->
+            <circle cx="34" cy="46" r="3" fill="#3C322A"/>
+            <circle cx="56" cy="46" r="3" fill="#3C322A"/>
+            <!-- Rosy Cheeks -->
+            <circle cx="27" cy="52" r="4" fill="#F9B49B" opacity="0.75"/>
+            <circle cx="63" cy="52" r="4" fill="#F9B49B" opacity="0.75"/>
+            <!-- Classic X Mouth -->
+            <path d="M41.5 52 L48.5 57 M48.5 52 L41.5 57" stroke="#3C322A" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <span class="mascot-caption">米菲兔主場</span>
+        </div>
+
+        <div class="banner-center">
+          <div class="banner-kicker">KUMAMOTO ✈</div>
+          <h1 class="banner-main-title">九州熊本</h1>
+          <div class="banner-date-line">2027/01/12 (TUE) – 01/23 (SAT)</div>
+          <div class="banner-sub-chips">
+            <span class="banner-mini-chip">🚗 多車自駕＋高千穗包團</span>
+            <span class="banner-mini-chip">👨‍👩‍👧‍👦 8 大人・7 小孩</span>
+          </div>
+        </div>
+
+        <!-- Kumamon Mascot SVG -->
+        <div class="mascot-box">
+          <svg viewBox="0 0 90 90" aria-label="熊本熊插畫">
+            <!-- Ears -->
+            <circle cx="23" cy="24" r="10" fill="#2B2928"/>
+            <circle cx="23" cy="24" r="4.5" fill="#4A4543"/>
+            <circle cx="67" cy="24" r="10" fill="#2B2928"/>
+            <circle cx="67" cy="24" r="4.5" fill="#4A4543"/>
+            <!-- Body -->
+            <path d="M23 84 C23 64, 67 64, 67 84 Z" fill="#2B2928"/>
+            <!-- Head -->
+            <ellipse cx="45" cy="48" rx="30" ry="26" fill="#2B2928"/>
+            <!-- White eyebrows -->
+            <path d="M29 33 Q34 30 38 33" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M52 33 Q56 30 61 33" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Eyes -->
+            <circle cx="34" cy="43" r="5.4" fill="#FFFFFF"/>
+            <circle cx="34.5" cy="43" r="2.7" fill="#2B2928"/>
+            <circle cx="56" cy="43" r="5.4" fill="#FFFFFF"/>
+            <circle cx="55.5" cy="43" r="2.7" fill="#2B2928"/>
+            <!-- Snout -->
+            <ellipse cx="45" cy="54" rx="11.5" ry="8.5" fill="#FFFFFF"/>
+            <ellipse cx="45" cy="50.5" rx="4.2" ry="2.8" fill="#2B2928"/>
+            <path d="M40.5 56 Q45 60 49.5 56" fill="none" stroke="#2B2928" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Iconic Red Cheeks -->
+            <circle cx="24" cy="54" r="7.2" fill="#E63946"/>
+            <circle cx="66" cy="54" r="7.2" fill="#E63946"/>
+          </svg>
+          <span class="mascot-caption">熊本熊歡迎你</span>
+        </div>
+      </div>
+
       <div class="itinerary-layout">
         <!-- Next-Up Live Hero Card (First on Mobile, Top-Right on Tablet/Desktop) -->
         <div class="hero-slot" id="nextHeroContainer"></div>
 
-        <!-- Sidebar (Compact Strip on Mobile; Expanded Sticky Column on Tablet & Desktop) -->
+        <!-- Sidebar (Compact Controls on Mobile; Sticky Expanded Rail on Tablet & Desktop) -->
         <aside class="itinerary-sidebar">
           <div class="sidebar-card">
             <div class="sidebar-card-title">
-              <span>過去行程顯示模式</span>
-              <button style="border:none;background:none;color:var(--accent);font-size:11.5px;font-weight:700;cursor:pointer;" data-action="open-sim">⏱️ 模擬日期</button>
+              <span>過去行程與類型篩選</span>
+              <button style="border:none;background:none;color:var(--miffy-orange-deep);font-size:12px;font-weight:800;cursor:pointer;" data-action="open-sim">⏱️ 模擬日期</button>
             </div>
-            <div class="controls-panel">
-              <div class="segmented" role="group" aria-label="過去行程顯示方式">
-                <button class="seg-btn active" data-action="set-past-mode" data-mode="hide">自動隱藏</button>
-                <button class="seg-btn" data-action="set-past-mode" data-mode="dim">低亮度</button>
-                <button class="seg-btn" data-action="set-past-mode" data-mode="all">顯示全部</button>
-              </div>
-              <div class="team-filter-row" aria-label="組別標記">
-                <button class="chip-btn active" data-action="set-team" data-team="all">全部 15 人</button>
-                <button class="chip-btn" data-action="set-team" data-team="shiba">🐕 柴犬組</button>
-                <button class="chip-btn" data-action="set-team" data-team="monkey">🐒 猴子組</button>
-                <button class="chip-btn" data-action="set-team" data-team="whale">🐳 鯨魚組</button>
-                <button class="chip-btn" data-action="set-team" data-team="bear">🐻 小熊組</button>
-              </div>
+            <div class="segmented" role="group" aria-label="過去行程顯示方式">
+              <button class="seg-btn active" data-action="set-past-mode" data-mode="hide">自動隱藏</button>
+              <button class="seg-btn" data-action="set-past-mode" data-mode="dim">低亮度</button>
+              <button class="seg-btn" data-action="set-past-mode" data-mode="all">顯示全部</button>
+            </div>
+            <div class="cat-filter-row" role="group" aria-label="行程類型篩選">
+              <button class="cat-pill active" data-action="set-category" data-cat="all">全部行程</button>
+              <button class="cat-pill" data-action="set-category" data-cat="spot">🎡 景點＆交通</button>
+              <button class="cat-pill" data-action="set-category" data-cat="food">🍽️ 只看餐廳美食</button>
             </div>
           </div>
 
-          <div class="sidebar-card">
-            <div class="sidebar-card-title">
-              <span>12 天快速跳轉</span>
-              <span style="font-weight:500;">點擊可隨時回查</span>
-            </div>
-            <div class="day-nav-list" id="dayNavList"></div>
-          </div>
-
-          <!-- Expanded Tablet/Desktop Quick Info Card -->
+          <!-- Legend Card showing clear difference between Restaurant & Team -->
           <div class="sidebar-card tablet-expanded-only">
-            <div class="sidebar-card-title"><span>快速工具</span></div>
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <button class="action-btn btn-parking" data-action="switch-tab" data-tab="parking">🅿️ 飯店與景點停車場總覽</button>
-              <button class="action-btn btn-htb" data-action="switch-tab" data-tab="htb">🐰 Day 8 米飛兔 95cm 攻略</button>
-              <button class="action-btn btn-map" data-action="switch-tab" data-tab="overview">✅ 訂位＆出發前必辦清單</button>
+            <div class="sidebar-card-title"><span>🎨 圖示區分說明</span></div>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--ink-soft);">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--storybook-blue);flex-shrink:0;"></span>
+                <span><strong>藍色邊框卡片</strong>：景點、體驗、住宿與交通</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--miffy-orange);flex-shrink:0;"></span>
+                <span><strong>橘色菜單卡片（🍽️）</strong>：餐廳、美食與超市採買</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span class="team-sticker shiba" style="padding:1px 7px;font-size:10.5px;">🐕 組別貼紙</span>
+                <span><strong>虛線動物貼紙</strong>：各組專屬抵離動態</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expanded Tablet/Desktop 5-Park Map Quick Links -->
+          <div class="sidebar-card tablet-expanded-only">
+            <div class="sidebar-card-title"><span>🗺️ 五大園區地圖＆表演快開</span></div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="htb">🏰 豪斯登堡場內地圖＆95cm</button>
+              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="seadonut">🐬 天草水族館地圖＆摸海豚</button>
+              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="biopark">🦘 長崎動物園地圖＆水豚溫泉</button>
+              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="yumeginga">🚀 宇宙科學館 1F–3F 地圖</button>
+              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="kumamoto-zoo">🦒 熊本動植物園地圖＆餵食秀</button>
             </div>
           </div>
         </aside>
 
         <!-- Main Itinerary Column -->
         <div class="itinerary-main">
+          <!-- Team Active Filter Notice -->
+          <div id="teamFilterBanner"></div>
+
           <!-- Auto-Hidden Past Days Banner -->
           <div id="pastDaysBanner"></div>
 
           <!-- Active & Upcoming Days Stack -->
           <div class="days-stack" id="daysStack"></div>
 
-          <!-- Past Days Section (Hidden by default in hide mode, Dimmed below in dim mode) -->
+          <!-- Past Days Section -->
           <div id="pastDaysSection"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: NEARBY PARKING FINDER -->
+    <!-- TAB 2: FIVE PARK MAPS, ROUTES & SHOWS -->
+    <section class="view-panel" id="view-maps">
+      <div class="section-header-card">
+        <div class="section-kicker">🗺️ 五大必玩樂園・水族館・動物園・科學館</div>
+        <h2 class="section-title">場內地圖、建議逛法動線與表演時間</h2>
+        <p class="section-desc">點選下方場館即可切換手繪動線圖、表演／餵食互動時間表、官方地圖連結與附近停車場！</p>
+      </div>
+      <div class="park-switcher" id="parkSwitcher" role="tablist" aria-label="選擇場館地圖"></div>
+      <div id="parkGuideContent"></div>
+    </section>
+
+    <!-- TAB 3: NEARBY PARKING FINDER -->
     <section class="view-panel" id="view-parking">
       <div class="parking-search-box">
         <div class="section-kicker" style="color:var(--parking);">🅿️ 景點與飯店附近停車場快搜</div>
         <h2 class="section-title">找附近停車場・大車免煩惱</h2>
-        <p class="section-desc">輸入任何熊本、天草、柳川、鳥栖、武雄或長崎景點名稱，直接用 Google Maps 尋找周邊停車場（支援專找平面投幣停車場）。</p>
+        <p class="section-desc">輸入任何熊本、天草、柳川、鳥栖、武雄或長崎景點名稱，一鍵用 Google Maps 搜尋周邊停車場或平面投幣場。</p>
         <form class="parking-search-form" id="parkingQuickForm">
           <input
             type="text"
@@ -130,7 +259,8 @@
           </div>
         </form>
       </div>
-      <div class="family-callout" style="margin-bottom:16px;">
+
+      <div class="family-callout" style="margin-bottom:14px;">
         <span>🚐</span>
         <div>
           <strong>大型車共通提醒（Alphard / Noah / Voxy / Serena）：</strong>
@@ -155,11 +285,6 @@
       <div id="parkingContent"></div>
     </section>
 
-    <!-- TAB 3: HUIS TEN BOSCH 95CM MIFFY GUIDE -->
-    <section class="view-panel" id="view-htb">
-      <div id="htbContent"></div>
-    </section>
-
     <!-- TAB 4: OVERVIEW, HOTELS, TOLLS & CHECKLIST -->
     <section class="view-panel" id="view-overview">
       <div id="overviewContent"></div>
@@ -172,13 +297,13 @@
       <span class="nav-icon">📅</span>
       <span>行程</span>
     </button>
+    <button class="bottom-nav-btn" data-action="switch-tab" data-tab="maps">
+      <span class="nav-icon">🗺️</span>
+      <span>園區地圖</span>
+    </button>
     <button class="bottom-nav-btn" data-action="switch-tab" data-tab="parking">
       <span class="nav-icon">🅿️</span>
       <span>停車場</span>
-    </button>
-    <button class="bottom-nav-btn" data-action="switch-tab" data-tab="htb">
-      <span class="nav-icon">🐰</span>
-      <span>豪斯登堡</span>
     </button>
     <button class="bottom-nav-btn" data-action="switch-tab" data-tab="overview">
       <span class="nav-icon">📋</span>
@@ -186,7 +311,7 @@
     </button>
   </nav>
 
-  <!-- Nearby Parking Modal / Mobile Bottom Sheet -->
+  <!-- Nearby Parking Modal / Bottom Sheet -->
   <div class="modal-backdrop" id="parkingModal" role="dialog" aria-modal="true" aria-labelledby="parkingModalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -205,16 +330,16 @@
         <button class="modal-close" data-action="close-modal" data-modal="simModal" aria-label="關閉">×</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:13.5px;color:var(--text-secondary);">
+        <p style="font-size:13.5px;color:var(--ink-soft);">
           網站預設會依照<strong>即時日本時間（JST）</strong>自動隱藏或調暗已結束的行程，並把最靠近的行程高亮置頂。出發前你也可以點選下方情境，立即預覽旅途中的畫面效果：
         </p>
         <div class="sim-preset-grid" id="simPresets"></div>
-        <form id="customSimForm" style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-          <div style="font-size:13px;font-weight:700;">自訂模擬日期與時間（日本時間 JST）</div>
+        <form id="customSimForm" style="border-top:1.5px dashed var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:800;">自訂模擬日期與時間（日本時間 JST）</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input type="date" id="customSimDate" class="parking-input" style="flex:1;min-width:150px;padding:9px 11px;" min="2027-01-10" max="2027-01-26" />
             <input type="time" id="customSimTime" class="parking-input" style="flex:1;min-width:120px;padding:9px 11px;" />
-            <button type="submit" class="action-btn btn-dir" style="background:var(--accent);">套用模擬</button>
+            <button type="submit" class="action-btn btn-dir" style="background:var(--miffy-orange);">套用模擬</button>
           </div>
         </form>
       </div>
