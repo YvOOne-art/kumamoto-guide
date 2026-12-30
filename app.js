@@ -132,7 +132,6 @@ const state = {
   selectedDayNum: null,
   pastMode: localStorage.getItem('kumamoto_past_mode') || 'hide', // hide | dim | all
   selectedCategory: 'all', // all | spot | food
-  daySearch: '',
   simulatedMs: null,
   showPastInDay: false,
   parkingSubTab: 'hotels',
@@ -314,23 +313,10 @@ function renderItinerary() {
     </div>
   `;
 
-  // 4. Filter Items (Category + In-day search)
+  // 4. Filter Items (Category)
   let items = day.items;
   if (state.selectedCategory === 'food') items = items.filter((it) => it.type === 'food');
   else if (state.selectedCategory === 'spot') items = items.filter((it) => it.type !== 'food');
-
-  const q = state.daySearch.trim().toLowerCase();
-  if (q) {
-    items = items.filter(
-      (it) =>
-        it.title.toLowerCase().includes(q) ||
-        it.locationName.toLowerCase().includes(q) ||
-        (it.highlights || []).some((h) => h.toLowerCase().includes(q)) ||
-        (it.mealSlot || '').toLowerCase().includes(q)
-    );
-  }
-
-  document.getElementById('stopCountBadge').textContent = `${items.length} 站`;
 
   const pastItems = items.filter((it) => schedule.stopStatusMap.get(it.id)?.status === 'past');
   const activeItems = items.filter((it) => schedule.stopStatusMap.get(it.id)?.status !== 'past');
@@ -501,9 +487,9 @@ function renderParksView() {
             ${HTB_GUIDE.skipFor95cm
               .map(
                 (s) => `
-              <div style="padding:10px;border:1.8px solid var(--coral-live);border-radius:13px;background:#fff4f4;">
-                <div style="font-weight:900;font-size:13.5px;color:var(--coral-live);">${escapeHtml(s.name)}</div>
-                <div style="font-size:12px;font-weight:800;">${escapeHtml(s.limit)}</div>
+              <div style="padding:10px;border:1.8px solid var(--feat-list);border-radius:13px;background:var(--feat-list-soft);">
+                <div style="font-weight:900;font-size:13.5px;color:var(--ink);">${escapeHtml(s.name)}</div>
+                <div style="font-size:12px;font-weight:800;color:var(--coral-live);">${escapeHtml(s.limit)}</div>
                 <div style="font-size:12.5px;color:var(--ink-soft);">${escapeHtml(s.tip)}</div>
               </div>
             `
@@ -521,8 +507,8 @@ function renderParksView() {
       <h3 style="font-size:18px;margin-bottom:4px;">${escapeHtml(park.title)}</h3>
       <p style="font-size:13px;color:var(--ink-soft);margin-bottom:11px;">${escapeHtml(park.subtitle)}</p>
       <div class="nb-btn-row">
-        <a class="nb-pill-btn yellow" href="${park.officialMapUrl}" target="_blank" rel="noopener">🌐 ${escapeHtml(park.officialMapLabel)}</a>
-        <a class="nb-pill-btn teal" href="${gmapsDirUrl(park.mapQuery)}" target="_blank" rel="noopener">🧭 導航至此園區</a>
+        <a class="nb-pill-btn sage" href="${park.officialMapUrl}" target="_blank" rel="noopener">🌐 ${escapeHtml(park.officialMapLabel)}</a>
+        <a class="nb-pill-btn yellow" href="${gmapsDirUrl(park.mapQuery)}" target="_blank" rel="noopener">🧭 導航至此園區</a>
         <a class="nb-pill-btn blue" href="${gmapsNearbyParkingUrl(park.parkingQuery)}" target="_blank" rel="noopener">${uiIconHtml('parking')} 附近停車場</a>
       </div>
     </div>
@@ -726,7 +712,7 @@ function renderOverviewView() {
               (fl) => `
             <div class="parking-lot-card" style="padding:11px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="tl-pill next">${escapeHtml(fl.direction)}</span>
+                <span class="tl-pill clay">${escapeHtml(fl.direction)}</span>
                 <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;">${escapeHtml(fl.code)}</strong>
               </div>
               <div style="font-size:15px;font-weight:900;">${escapeHtml(fl.route)}</div>
@@ -747,7 +733,7 @@ function renderOverviewView() {
           <div class="parking-lot-card">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-                <span class="tl-pill next">${escapeHtml(h.dates)}（${escapeHtml(h.nights)}）</span>
+                <span class="tl-pill clay">${escapeHtml(h.dates)}（${escapeHtml(h.nights)}）</span>
                 <span class="tl-pill">${escapeHtml(h.region)}</span>
               </div>
               <div style="font-size:15px;font-weight:900;margin:4px 0 6px;">${escapeHtml(h.name)}</div>
@@ -1048,8 +1034,6 @@ function setupEvents() {
       if (!n) return;
       state.selectedDayNum = n;
       state.showPastInDay = false;
-      state.daySearch = '';
-      document.getElementById('daySearchInput').value = '';
       renderItinerary();
     } else if (action === 'toggle-food') {
       state.selectedCategory = state.selectedCategory === 'food' ? 'all' : 'food';
@@ -1110,11 +1094,6 @@ function setupEvents() {
       localStorage.setItem('kumamoto_checklist', '[]');
       renderOverviewView();
     }
-  });
-
-  document.getElementById('daySearchInput').addEventListener('input', (e) => {
-    state.daySearch = e.target.value;
-    renderItinerary();
   });
 
   document.getElementById('parkingFilterInput').addEventListener('input', (e) => {

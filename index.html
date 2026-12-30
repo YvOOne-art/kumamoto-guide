@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#fffcf2" />
+  <meta name="theme-color" content="#FFFBEF" />
   <title>2027熊本之旅</title>
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="icon.jpg" />
@@ -51,7 +51,7 @@
           <!-- Section Heading + Quick Filter -->
           <div class="sec-heading-row">
             <div class="sec-heading">
-              <span class="sec-ico-circle"><img src="icons/calender.png" alt="" /></span>
+              <span class="sec-ico-circle feat-itinerary"><img src="icons/calender.png" alt="" /></span>
               <h1>每日行程</h1>
             </div>
             <div class="sec-heading-right">
@@ -76,13 +76,6 @@
 
           <!-- Taped Day Summary Card -->
           <div id="tapedDayCard"></div>
-
-          <!-- Compact In-Day Search Bar + Stop Count -->
-          <div class="nb-search-bar">
-            <span aria-hidden="true">🔍</span>
-            <input type="search" id="daySearchInput" placeholder="搜尋今日景點、餐廳、交通..." autocomplete="off" />
-            <span class="stop-count-badge" id="stopCountBadge">0 站</span>
-          </div>
 
           <!-- Past Stops Auto-Hide Toggle -->
           <div id="pastStopsBar"></div>
@@ -113,11 +106,11 @@
           <div class="nb-card tablet-expanded-only">
             <div class="sidebar-card-title"><span><img class="ui-icon" src="icons/map.png" alt="" /> 五大園區地圖快開</span></div>
             <div class="sidebar-btn-stack">
-              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="htb">🏰 豪斯登堡地圖＆95cm</button>
-              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="seadonut">🐬 天草水族館＆摸海豚</button>
-              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="biopark">🦘 長崎動物園＆水豚溫泉</button>
-              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="yumeginga">🚀 宇宙科學館 1F–3F</button>
-              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="kumamoto-zoo">🦒 熊本動植物園＆餵食秀</button>
+              <button type="button" class="nb-pill-btn sage" data-action="open-park-guide" data-park="htb">🏰 豪斯登堡地圖＆95cm</button>
+              <button type="button" class="nb-pill-btn sage" data-action="open-park-guide" data-park="seadonut">🐬 天草水族館＆摸海豚</button>
+              <button type="button" class="nb-pill-btn sage" data-action="open-park-guide" data-park="biopark">🦘 長崎動物園＆水豚溫泉</button>
+              <button type="button" class="nb-pill-btn sage" data-action="open-park-guide" data-park="yumeginga">🚀 宇宙科學館 1F–3F</button>
+              <button type="button" class="nb-pill-btn sage" data-action="open-park-guide" data-park="kumamoto-zoo">🦒 熊本動植物園＆餵食秀</button>
             </div>
           </div>
 
@@ -137,7 +130,7 @@
     <section class="view-panel" id="view-maps">
       <div class="sec-heading-row">
         <div class="sec-heading">
-          <span class="sec-ico-circle"><img src="icons/map.png" alt="" /></span>
+          <span class="sec-ico-circle feat-maps"><img src="icons/map.png" alt="" /></span>
           <h2>園區地圖與表演</h2>
         </div>
       </div>
@@ -149,18 +142,18 @@
     <section class="view-panel" id="view-parking">
       <div class="sec-heading-row">
         <div class="sec-heading">
-          <span class="sec-ico-circle"><img src="icons/parking.png" alt="" /></span>
+          <span class="sec-ico-circle feat-parking"><img src="icons/parking.png" alt="" /></span>
           <h2>找附近停車場</h2>
         </div>
       </div>
 
-      <div class="nb-card" style="background:var(--yellow-pale);margin-bottom:14px;">
+      <div class="nb-card" style="background:var(--card-cream);margin-bottom:14px;">
         <p style="font-size:13px;color:var(--ink-soft);margin-bottom:10px;">輸入任何熊本、天草、柳川、鳥栖、武雄或長崎景點名稱，一鍵用 Google Maps 搜尋周邊或平面停車場。</p>
         <form class="parking-search-form" id="parkingQuickForm">
           <input type="text" id="parkingQuickInput" class="nb-text-input" placeholder="例如：熊本城、櫻町熊本、勝烈亭、柳川遊船..." />
           <div class="nb-btn-row">
-            <button type="submit" class="nb-pill-btn yellow"><img class="ui-icon" src="icons/parking.png" alt="" /> 搜附近停車場</button>
-            <button type="button" id="parkingQuickFlatBtn" class="nb-pill-btn blue">🚐 專找平面停車場</button>
+            <button type="submit" class="nb-pill-btn blue"><img class="ui-icon" src="icons/parking.png" alt="" /> 搜附近停車場</button>
+            <button type="button" id="parkingQuickFlatBtn" class="nb-pill-btn">🚐 專找平面停車場</button>
           </div>
         </form>
       </div>
@@ -184,7 +177,7 @@
     <section class="view-panel" id="view-overview">
       <div class="sec-heading-row">
         <div class="sec-heading">
-          <span class="sec-ico-circle"><img src="icons/list.png" alt="" /></span>
+          <span class="sec-ico-circle feat-overview"><img src="icons/list.png" alt="" /></span>
           <h2>總覽與出發前清單</h2>
         </div>
       </div>
@@ -239,7 +232,7 @@
           網站預設依<strong>即時日本時間（JST）</strong>自動對焦最近日期並隱藏過去行程，出發前可點下方情境測試旅途畫面：
         </p>
         <div class="sim-preset-grid" id="simPresets"></div>
-        <form id="customSimForm" style="border-top:1.8px dashed var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <form id="customSimForm" style="border-top:1.8px dashed var(--divider);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
           <div style="font-size:13px;font-weight:900;">自訂模擬日期與時間（日本時間 JST）</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input type="date" id="customSimDate" class="nb-text-input" style="flex:1;min-width:145px;" min="2027-01-10" max="2027-01-26" />
