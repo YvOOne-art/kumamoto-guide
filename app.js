@@ -18,18 +18,18 @@ const TEAM_ICONS = {
 };
 
 const DAY_THEMES = {
-  1: '✈️',
-  2: '🏨',
-  3: '🎢',
-  4: '🐬',
-  5: '🚣',
-  6: '🛍️',
-  7: '♨️',
-  8: '🐰',
-  9: '🦘',
-  10: '🚀',
-  11: '🛍️',
-  12: '🦒',
+  1: 'icons/days/0112.png',
+  2: 'icons/days/0113.png',
+  3: 'icons/days/0114.png',
+  4: 'icons/days/0115.png',
+  5: 'icons/days/0116.png',
+  6: 'icons/days/0117.png',
+  7: 'icons/days/0118.png',
+  8: 'icons/days/0119.png',
+  9: 'icons/days/0120.png',
+  10: 'icons/days/0121.png',
+  11: 'icons/days/0122.png',
+  12: 'icons/days/0123.png',
 };
 
 const TYPE_LABELS = {
@@ -277,12 +277,16 @@ function renderItinerary() {
     .map((ev) => `<span class="team-sticker ${ev.teamId}">${teamIconHtml(ev.teamId, true)} ${escapeHtml(ev.label)}</span>`)
     .join('');
 
+  const dayIconSrc = DAY_THEMES[day.dayNumber] || `icons/days/${day.shortDate.replace('/', '')}.png`;
+
   document.getElementById('tapedDayCard').innerHTML = `
     <div class="taped-card-wrap">
       <div class="washi-tape" aria-hidden="true"></div>
       <div class="taped-card">
         <div class="taped-top">
-          <div class="day-icon-tile" aria-hidden="true">${DAY_THEMES[day.dayNumber] || '🚗'}</div>
+          <div class="day-icon-tile">
+            <img src="${dayIconSrc}" alt="Day ${day.dayNumber} 插畫" width="64" height="64" />
+          </div>
           <div class="taped-info">
             <div class="taped-kicker">
               <span>Day ${day.dayNumber} · ${escapeHtml(day.area)}</span>
