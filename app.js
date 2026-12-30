@@ -299,6 +299,17 @@ function renderHero(schedule) {
        </div>`
     : '';
 
+  const heroActionsHtml = item.hideActions
+    ? parkBtnHtml
+      ? `<div class="hero-actions">${parkBtnHtml}</div>`
+      : ''
+    : `<div class="hero-actions">
+        <a class="hero-btn hero-btn-nav" href="${gmapsDirUrl(item.mapQuery)}" target="_blank" rel="noopener">🧭 Google Maps 導航</a>
+        <a class="hero-btn hero-btn-primary" href="${gmapsPlaceUrl(item.mapQuery)}" target="_blank" rel="noopener">📍 查看地點</a>
+        <button class="hero-btn hero-btn-parking" data-action="open-parking-modal" data-stop-id="${item.id}">🅿️ 找附近停車場</button>
+        ${parkBtnHtml}
+      </div>`;
+
   container.innerHTML = `
     <div class="next-hero">
       <div class="hero-top-row">
@@ -309,12 +320,7 @@ function renderHero(schedule) {
       <h2 class="hero-title">${escapeHtml(item.title)}</h2>
       ${primaryHighlight ? `<p class="hero-desc">${escapeHtml(primaryHighlight)}</p>` : ''}
       ${item.familyAlert ? `<div class="hero-alert">👶 <strong>親子提醒：</strong>${escapeHtml(item.familyAlert)}</div>` : ''}
-      <div class="hero-actions">
-        <a class="hero-btn hero-btn-nav" href="${gmapsDirUrl(item.mapQuery)}" target="_blank" rel="noopener">🧭 Google Maps 導航</a>
-        <a class="hero-btn hero-btn-primary" href="${gmapsPlaceUrl(item.mapQuery)}" target="_blank" rel="noopener">📍 查看地點</a>
-        <button class="hero-btn hero-btn-parking" data-action="open-parking-modal" data-stop-id="${item.id}">🅿️ 找附近停車場</button>
-        ${parkBtnHtml}
-      </div>
+      ${heroActionsHtml}
       ${afterHtml}
     </div>
   `;
@@ -548,12 +554,18 @@ function renderItinerary() {
                 ? `<div class="parking-strip ${parkingClass}"><span>🅿️</span><span>${escapeHtml(item.parkingSummary)}</span></div>`
                 : ''
             }
-            <div class="stop-actions">
+            ${
+              item.hideActions
+                ? parkMapBtnHtml
+                  ? `<div class="stop-actions">${parkMapBtnHtml}</div>`
+                  : ''
+                : `<div class="stop-actions">
               <a class="action-btn btn-map" href="${gmapsPlaceUrl(item.mapQuery)}" target="_blank" rel="noopener">📍 Google 地圖</a>
               <a class="action-btn btn-dir" href="${gmapsDirUrl(item.mapQuery)}" target="_blank" rel="noopener">🧭 直接導航</a>
               <button class="action-btn btn-parking" data-action="open-parking-modal" data-stop-id="${item.id}">🅿️ 附近停車場</button>
               ${parkMapBtnHtml}
-            </div>
+            </div>`
+            }
             ${altHtml}
           </article>
         `;
