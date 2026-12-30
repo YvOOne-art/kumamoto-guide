@@ -2,65 +2,225 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>熊本旅遊手冊</title>
-  <style>
-    :root {
-      --bg: #faf8f5;
-      --card: #ffffff;
-      --text: #222222;
-      --muted: #666666;
-      --accent: #c0392b;
-      --border: #eae5de;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 32px;
-      max-width: 520px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 13px;
-      color: var(--accent);
-      background: #fdecea;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-    h1 {
-      font-size: 28px;
-      margin-bottom: 12px;
-      letter-spacing: 0.02em;
-    }
-    p {
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 15px;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf7f2" />
+  <title>2027 九州熊本・西九州 12 日親子自駕手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="card">
-    <span class="badge">網站建置中</span>
-    <h1>熊本旅遊手冊</h1>
-    <p>網站環境與 GitHub Pages 已設定完成，行程內容與旅遊資訊將於近期上線，敬請期待！</p>
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🐻</div>
+        <div class="brand-text">
+          <div class="brand-title">2027 熊本親子自駕手冊</div>
+          <div class="brand-sub">01/12–01/23｜15 人・4 組家庭</div>
+        </div>
+      </div>
+
+      <!-- Tablet / Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <button class="desktop-nav-btn active" data-action="switch-tab" data-tab="itinerary">📅 每日行程</button>
+        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="parking">🅿️ 找停車場</button>
+        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="htb">🐰 豪斯登堡</button>
+        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="overview">📋 總覽＆清單</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="clock-pill" id="clockBtn" data-action="open-sim" title="點擊可切換即時時間或模擬旅途中日期">
+          <span class="live-dot"></span>
+          <span>日本時間</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Simulation Mode Banner -->
+  <div class="sim-bar" id="simBar" hidden>
+    <div class="sim-bar-inner">
+      <span id="simBarText">模擬時間模式中</span>
+      <button class="sim-reset-btn" data-action="reset-sim">切回即時時間</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="app-shell">
+    <!-- TAB 1: ITINERARY -->
+    <section class="view-panel active" id="view-itinerary">
+      <div class="itinerary-layout">
+        <!-- Next-Up Live Hero Card (First on Mobile, Top-Right on Tablet/Desktop) -->
+        <div class="hero-slot" id="nextHeroContainer"></div>
+
+        <!-- Sidebar (Compact Strip on Mobile; Expanded Sticky Column on Tablet & Desktop) -->
+        <aside class="itinerary-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">
+              <span>過去行程顯示模式</span>
+              <button style="border:none;background:none;color:var(--accent);font-size:11.5px;font-weight:700;cursor:pointer;" data-action="open-sim">⏱️ 模擬日期</button>
+            </div>
+            <div class="controls-panel">
+              <div class="segmented" role="group" aria-label="過去行程顯示方式">
+                <button class="seg-btn active" data-action="set-past-mode" data-mode="hide">自動隱藏</button>
+                <button class="seg-btn" data-action="set-past-mode" data-mode="dim">低亮度</button>
+                <button class="seg-btn" data-action="set-past-mode" data-mode="all">顯示全部</button>
+              </div>
+              <div class="team-filter-row" aria-label="組別標記">
+                <button class="chip-btn active" data-action="set-team" data-team="all">全部 15 人</button>
+                <button class="chip-btn" data-action="set-team" data-team="shiba">🐕 柴犬組</button>
+                <button class="chip-btn" data-action="set-team" data-team="monkey">🐒 猴子組</button>
+                <button class="chip-btn" data-action="set-team" data-team="whale">🐳 鯨魚組</button>
+                <button class="chip-btn" data-action="set-team" data-team="bear">🐻 小熊組</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">
+              <span>12 天快速跳轉</span>
+              <span style="font-weight:500;">點擊可隨時回查</span>
+            </div>
+            <div class="day-nav-list" id="dayNavList"></div>
+          </div>
+
+          <!-- Expanded Tablet/Desktop Quick Info Card -->
+          <div class="sidebar-card tablet-expanded-only">
+            <div class="sidebar-card-title"><span>快速工具</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button class="action-btn btn-parking" data-action="switch-tab" data-tab="parking">🅿️ 飯店與景點停車場總覽</button>
+              <button class="action-btn btn-htb" data-action="switch-tab" data-tab="htb">🐰 Day 8 米飛兔 95cm 攻略</button>
+              <button class="action-btn btn-map" data-action="switch-tab" data-tab="overview">✅ 訂位＆出發前必辦清單</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Itinerary Column -->
+        <div class="itinerary-main">
+          <!-- Auto-Hidden Past Days Banner -->
+          <div id="pastDaysBanner"></div>
+
+          <!-- Active & Upcoming Days Stack -->
+          <div class="days-stack" id="daysStack"></div>
+
+          <!-- Past Days Section (Hidden by default in hide mode, Dimmed below in dim mode) -->
+          <div id="pastDaysSection"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NEARBY PARKING FINDER -->
+    <section class="view-panel" id="view-parking">
+      <div class="parking-search-box">
+        <div class="section-kicker" style="color:var(--parking);">🅿️ 景點與飯店附近停車場快搜</div>
+        <h2 class="section-title">找附近停車場・大車免煩惱</h2>
+        <p class="section-desc">輸入任何熊本、天草、柳川、鳥栖、武雄或長崎景點名稱，直接用 Google Maps 尋找周邊停車場（支援專找平面投幣停車場）。</p>
+        <form class="parking-search-form" id="parkingQuickForm">
+          <input
+            type="text"
+            id="parkingQuickInput"
+            class="parking-input"
+            placeholder="例如：熊本城、櫻町熊本、勝烈亭、柳川遊船、武雄溫泉..."
+          />
+          <div class="parking-search-btns">
+            <button type="submit" class="action-btn btn-dir" style="background:var(--parking);">🅿️ 搜附近停車場</button>
+            <button type="button" id="parkingQuickFlatBtn" class="action-btn btn-parking">🚐 專找平面停車場</button>
+          </div>
+        </form>
+      </div>
+      <div class="family-callout" style="margin-bottom:16px;">
+        <span>🚐</span>
+        <div>
+          <strong>大型車共通提醒（Alphard / Noah / Voxy / Serena）：</strong>
+          車高約 1.85–1.95m，進場前務必核對現場立牌的<strong>車高上限（需 2.0m–2.1m 以上，避開 1.55m 機械塔）</strong>及<strong>白天／夜間最大料金是否分開計算</strong>；多車建議先於飯店外讓家人與行李下車再各自停放。
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+        <div class="segmented" style="grid-template-columns:repeat(2,1fr);max-width:420px;width:100%;">
+          <button class="seg-btn active" data-action="set-parking-tab" data-sub="hotels">🏨 三間無免費停車飯店精選</button>
+          <button class="seg-btn" data-action="set-parking-tab" data-sub="attractions">🎡 12 天所有景點停車總覽</button>
+        </div>
+        <input
+          type="search"
+          id="parkingFilterInput"
+          class="parking-input"
+          style="max-width:280px;padding:9px 13px;font-size:13.5px;"
+          placeholder="篩選景點、飯店或停車場名稱..."
+        />
+      </div>
+
+      <div id="parkingContent"></div>
+    </section>
+
+    <!-- TAB 3: HUIS TEN BOSCH 95CM MIFFY GUIDE -->
+    <section class="view-panel" id="view-htb">
+      <div id="htbContent"></div>
+    </section>
+
+    <!-- TAB 4: OVERVIEW, HOTELS, TOLLS & CHECKLIST -->
+    <section class="view-panel" id="view-overview">
+      <div id="overviewContent"></div>
+    </section>
   </main>
+
+  <!-- Mobile Sticky Bottom Tab Bar -->
+  <nav class="mobile-bottom-nav" aria-label="手機底部導覽">
+    <button class="bottom-nav-btn active" data-action="switch-tab" data-tab="itinerary">
+      <span class="nav-icon">📅</span>
+      <span>行程</span>
+    </button>
+    <button class="bottom-nav-btn" data-action="switch-tab" data-tab="parking">
+      <span class="nav-icon">🅿️</span>
+      <span>停車場</span>
+    </button>
+    <button class="bottom-nav-btn" data-action="switch-tab" data-tab="htb">
+      <span class="nav-icon">🐰</span>
+      <span>豪斯登堡</span>
+    </button>
+    <button class="bottom-nav-btn" data-action="switch-tab" data-tab="overview">
+      <span class="nav-icon">📋</span>
+      <span>總覽清單</span>
+    </button>
+  </nav>
+
+  <!-- Nearby Parking Modal / Mobile Bottom Sheet -->
+  <div class="modal-backdrop" id="parkingModal" role="dialog" aria-modal="true" aria-labelledby="parkingModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="parkingModalTitle">🅿️ 附近停車場</div>
+        <button class="modal-close" data-action="close-modal" data-modal="parkingModal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body" id="parkingModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Time Simulator Modal -->
+  <div class="modal-backdrop" id="simModal" role="dialog" aria-modal="true" aria-labelledby="simModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="simModalTitle">⏱️ 時間預覽／模擬旅途中</div>
+        <button class="modal-close" data-action="close-modal" data-modal="simModal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13.5px;color:var(--text-secondary);">
+          網站預設會依照<strong>即時日本時間（JST）</strong>自動隱藏或調暗已結束的行程，並把最靠近的行程高亮置頂。出發前你也可以點選下方情境，立即預覽旅途中的畫面效果：
+        </p>
+        <div class="sim-preset-grid" id="simPresets"></div>
+        <form id="customSimForm" style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:700;">自訂模擬日期與時間（日本時間 JST）</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="date" id="customSimDate" class="parking-input" style="flex:1;min-width:150px;padding:9px 11px;" min="2027-01-10" max="2027-01-26" />
+            <input type="time" id="customSimTime" class="parking-input" style="flex:1;min-width:120px;padding:9px 11px;" />
+            <button type="submit" class="action-btn btn-dir" style="background:var(--accent);">套用模擬</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
