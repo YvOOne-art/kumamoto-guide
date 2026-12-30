@@ -32,6 +32,155 @@ const DAY_THEMES = {
   12: 'icons/days/0123.png',
 };
 
+// ===== Daily Weather Metadata (Live Open-Meteo 16-day + Jan Historical Fallback + Official JMA Links) =====
+const DAY_WEATHER_META = {
+  1: { area: '熊本市', lat: 32.803, lon: 130.708, jma: '430000', zone: 'city', refMin: 2, refMax: 11, refRain: 20, refIcon: '🌤️', refDesc: '晴時多雲' },
+  2: { area: '熊本市', lat: 32.803, lon: 130.708, jma: '430000', zone: 'city', refMin: 2, refMax: 11, refRain: 20, refIcon: '🌤️', refDesc: '晴時多雲' },
+  3: { area: '蘆北・八代', lat: 32.302, lon: 130.495, jma: '430000', zone: 'coast', refMin: 3, refMax: 12, refRain: 25, refIcon: '⛅', refDesc: '多雲・海風明顯' },
+  4: { area: '上天草', lat: 32.517, lon: 130.422, jma: '430000', zone: 'coast', refMin: 4, refMax: 12, refRain: 25, refIcon: '⛅', refDesc: '海邊微風' },
+  5: { area: '高千穗山區', lat: 32.712, lon: 131.308, jma: '450000', zone: 'mountain', refMin: 0, refMax: 8, refRain: 30, refIcon: '🌥️', refDesc: '山區偏冷' },
+  6: { area: '柳川・鳥栖', lat: 33.163, lon: 130.406, jma: '400000', zone: 'river', refMin: 2, refMax: 10, refRain: 25, refIcon: '🌤️', refDesc: '水岸偏涼' },
+  7: { area: '武雄・西海', lat: 33.195, lon: 130.022, jma: '410000', zone: 'coast', refMin: 3, refMax: 11, refRain: 30, refIcon: '⛅', refDesc: '多雲偏涼' },
+  8: { area: '豪斯登堡', lat: 33.086, lon: 129.787, jma: '420000', zone: 'night', refMin: 4, refMax: 11, refRain: 30, refIcon: '🌤️', refDesc: '港灣夜間冷' },
+  9: { area: '長崎西海', lat: 32.987, lon: 129.779, jma: '420000', zone: 'hill', refMin: 4, refMax: 11, refRain: 30, refIcon: '⛅', refDesc: '山丘微涼' },
+  10: { area: '武雄・熊本', lat: 33.195, lon: 130.022, jma: '410000', zone: 'indoor', refMin: 2, refMax: 11, refRain: 25, refIcon: '🌤️', refDesc: '多雲時晴' },
+  11: { area: '熊本市區', lat: 32.803, lon: 130.708, jma: '430000', zone: 'arcade', refMin: 2, refMax: 11, refRain: 25, refIcon: '🌤️', refDesc: '晴時多雲' },
+  12: { area: '熊本市', lat: 32.803, lon: 130.708, jma: '430000', zone: 'city', refMin: 2, refMax: 11, refRain: 20, refIcon: '🌤️', refDesc: '晴時多雲' },
+};
+
+const weatherCache = new Map(); // key: "lat,lon" => { dateStr => { min, max, rain, code } }
+const weatherFetching = new Set();
+
+function wmoToDisplay(code) {
+  if (code === 0) return { icon: '☀️', desc: '晴朗' };
+  if (code <= 2) return { icon: '🌤️', desc: '晴時多雲' };
+  if (code === 3) return { icon: '☁️', desc: '陰天' };
+  if (code === 45 || code === 48) return { icon: '🌫️', desc: '起霧' };
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon: '🌧️', desc: '有雨' };
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { icon: '❄️', desc: '降雪' };
+  if (code >= 95) return { icon: '⛈️', desc: '雷雨' };
+  return { icon: '⛅', desc: '多雲' };
+}
+
+function getWeatherAdvice(minC, maxC, rainPct, zone, wmoCode) {
+  const isSnow = wmoCode !== null && ((wmoCode >= 71 && wmoCode <= 77) || wmoCode === 85 || wmoCode === 86);
+  let cloth = '洋蔥式＋輕羽絨（早晚涼）';
+  if (isSnow || minC <= 1 || maxC <= 8 || zone === 'mountain') {
+    cloth = '保暖羽絨＋發熱衣・毛帽手套';
+  } else if (zone === 'night') {
+    cloth = '保暖外套＋圍巾毛帽（夜間賞燈冷）';
+  } else if (zone === 'coast' || zone === 'river') {
+    cloth = '洋蔥式＋防風外套（海風／水岸涼）';
+  } else if (zone === 'indoor' || zone === 'arcade') {
+    cloth = '好穿脫洋蔥式（室內暖氣較暖）';
+  } else if (maxC >= 15) {
+    cloth = '薄長袖＋防風外套（早晚偏涼）';
+  }
+
+  let rain = '暫免雨具（輕便傘備用）';
+  if (rainPct >= 50 || isSnow || (wmoCode !== null && wmoCode >= 51)) {
+    rain = '必帶折疊傘／推車雨罩';
+  } else if (rainPct >= 30) {
+    rain = '建議備折疊傘';
+  }
+  return { cloth, rain };
+}
+
+function getDayWeatherInfo(day) {
+  const meta = DAY_WEATHER_META[day.dayNumber];
+  if (!meta) return null;
+  const key = `${meta.lat},${meta.lon}`;
+  const jmaUrl = `https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=${meta.jma}`;
+
+  // Trigger async live fetch once per coordinate pair
+  if (!weatherCache.has(key) && !weatherFetching.has(key)) {
+    fetchLiveWeatherForCoord(meta.lat, meta.lon);
+  }
+
+  const liveMap = weatherCache.get(key);
+  const live = liveMap ? liveMap[day.date] : null;
+  if (live) {
+    const disp = wmoToDisplay(live.code);
+    const advice = getWeatherAdvice(live.min, live.max, live.rain, meta.zone, live.code);
+    return {
+      isLive: true,
+      area: meta.area,
+      icon: disp.icon,
+      desc: disp.desc,
+      min: live.min,
+      max: live.max,
+      rain: live.rain,
+      cloth: advice.cloth,
+      rainAdvice: advice.rain,
+      jmaUrl,
+    };
+  }
+
+  const advice = getWeatherAdvice(meta.refMin, meta.refMax, meta.refRain, meta.zone, null);
+  return {
+    isLive: false,
+    area: meta.area,
+    icon: meta.refIcon,
+    desc: meta.refDesc,
+    min: meta.refMin,
+    max: meta.refMax,
+    rain: meta.refRain,
+    cloth: advice.cloth,
+    rainAdvice: advice.rain,
+    jmaUrl,
+  };
+}
+
+async function fetchLiveWeatherForCoord(lat, lon) {
+  const key = `${lat},${lon}`;
+  if (weatherFetching.has(key)) return;
+  weatherFetching.add(key);
+
+  const storageKey = `kumamoto_wx_${key}`;
+  try {
+    const cachedRaw = sessionStorage.getItem(storageKey);
+    if (cachedRaw) {
+      const parsed = JSON.parse(cachedRaw);
+      if (Date.now() - parsed.ts < 3600 * 1000) {
+        weatherCache.set(key, parsed.data);
+        weatherFetching.delete(key);
+        if (state.activeTab === 'itinerary') renderItinerary();
+        return;
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('wx fetch failed');
+    const json = await res.json();
+    const map = {};
+    const times = json.daily?.time || [];
+    for (let i = 0; i < times.length; i++) {
+      map[times[i]] = {
+        code: json.daily.weather_code?.[i] ?? 1,
+        max: Math.round(json.daily.temperature_2m_max?.[i] ?? 11),
+        min: Math.round(json.daily.temperature_2m_min?.[i] ?? 3),
+        rain: Math.round(json.daily.precipitation_probability_max?.[i] ?? 20),
+      };
+    }
+    weatherCache.set(key, map);
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({ ts: Date.now(), data: map }));
+    } catch {
+      // ignore
+    }
+    if (state.activeTab === 'itinerary') renderItinerary();
+  } catch {
+    weatherCache.set(key, {});
+  } finally {
+    weatherFetching.delete(key);
+  }
+}
+
 const TYPE_LABELS = {
   flight: '✈️ 航班',
   spot: '🎡 景點',
@@ -278,6 +427,22 @@ function renderItinerary() {
     .join('');
 
   const dayIconSrc = DAY_THEMES[day.dayNumber] || `icons/days/${day.shortDate.replace('/', '')}.png`;
+  const wx = getDayWeatherInfo(day);
+  const weatherRowHtml = wx
+    ? `<div class="taped-weather-row">
+         <div class="weather-main-line">
+           <span class="weather-left">
+             <span>${wx.icon} ${escapeHtml(wx.area)} ${wx.min}°–${wx.max}°C · ${escapeHtml(wx.desc)} · 降雨 ${wx.rain}%</span>
+             <span class="weather-src-tag ${wx.isLive ? 'live' : ''}">${wx.isLive ? '即時預報' : '1月參考'}</span>
+           </span>
+           <a class="weather-ext-link" href="${wx.jmaUrl}" target="_blank" rel="noopener">氣象廳預報 ↗</a>
+         </div>
+         <div class="weather-advice-line">
+           <span>🧥 ${escapeHtml(wx.cloth)}</span>
+           <span>☂️ ${escapeHtml(wx.rainAdvice)}</span>
+         </div>
+       </div>`
+    : '';
 
   document.getElementById('tapedDayCard').innerHTML = `
     <div class="taped-card-wrap">
@@ -296,6 +461,7 @@ function renderItinerary() {
             <h2 class="taped-title">${escapeHtml(day.title)}</h2>
           </div>
         </div>
+        ${weatherRowHtml}
         ${
           activeHotelNav
             ? `<div class="taped-hotel-row">
