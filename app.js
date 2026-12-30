@@ -560,31 +560,63 @@ function renderItinerary() {
       })
       .join('');
 
+    const activeHotelNav =
+      day.dayNumber === 11 && state.selectedTeam === 'shiba'
+        ? {
+            label: '阿蘇熊本機場（柴犬組返台搭機）',
+            mapQuery: '阿蘇くまもと空港',
+            btnText: '✈️ 導航：阿蘇熊本機場',
+            isAirport: true,
+          }
+        : day.hotelNav;
+    const activeHotelNote =
+      day.dayNumber === 11 && state.selectedTeam === 'shiba'
+        ? '🐕 柴犬組 19:15 JX317 返抵台北（21:05）'
+        : day.hotelNote;
+
+    const hotelNavHtml = activeHotelNav
+      ? `<div class="day-hotel-strip">
+           <span class="day-hotel-label">${activeHotelNav.isAirport ? '✈️' : '🏨'} ${escapeHtml(activeHotelNote)}</span>
+           <div class="day-hotel-actions">
+             <a class="day-hotel-nav-btn" href="${gmapsDirUrl(activeHotelNav.mapQuery)}" target="_blank" rel="noopener">${escapeHtml(activeHotelNav.btnText)}</a>
+             ${
+               activeHotelNav.parkingZoneId
+                 ? `<button type="button" class="day-hotel-park-btn" data-action="open-zone-modal" data-zone-id="${activeHotelNav.parkingZoneId}">🅿️ 飯店周邊停車</button>`
+                 : activeHotelNav.parkingFree
+                   ? `<span class="tag-pill" style="background:var(--free-soft);color:var(--free);border:1px solid var(--free-border);">🅿️ 免費停車</span>`
+                   : ''
+             }
+           </div>
+         </div>`
+      : '';
+
     return `
       <section class="${sectionClasses}" id="day-${day.dayNumber}">
-        <button type="button" class="day-header-btn" data-action="toggle-day-collapse" data-day="${day.dayNumber}" aria-expanded="${!isCollapsed}">
-          <div class="day-header-top">
-            <div class="day-oat-pill">
-              <span>DAY ${day.dayNumber}</span>
-              <span>${day.shortDate} (${day.enWeekday}・${day.weekday})</span>
-              ${statusBadge}
+        <header class="day-header">
+          <button type="button" class="day-header-btn" data-action="toggle-day-collapse" data-day="${day.dayNumber}" aria-expanded="${!isCollapsed}">
+            <div class="day-header-top">
+              <div class="day-oat-pill">
+                <span>DAY ${day.dayNumber}</span>
+                <span>${day.shortDate} (${day.enWeekday}・${day.weekday})</span>
+                ${statusBadge}
+              </div>
+              <div class="day-collapse-indicator">
+                <span>${itemsToShow.length} 站</span>
+                <span class="day-chevron">▾</span>
+              </div>
             </div>
-            <div class="day-collapse-indicator">
-              <span>${itemsToShow.length} 站</span>
-              <span class="day-chevron">▾</span>
+            <div class="day-title-row">
+              <h3 class="day-title">${escapeHtml(day.title)}</h3>
+              ${day.driveBubble ? `<span class="drive-bubble">🚗 ${escapeHtml(day.driveBubble)}</span>` : ''}
+              ${day.urgentBadge ? `<span class="urgent-burst">⏰ ${escapeHtml(day.urgentBadge)}</span>` : ''}
+              ${teamEventBadgesHtml}
             </div>
-          </div>
-          <div class="day-title-row">
-            <h3 class="day-title">${escapeHtml(day.title)}</h3>
-            ${day.driveBubble ? `<span class="drive-bubble">🚗 ${escapeHtml(day.driveBubble)}</span>` : ''}
-            ${day.urgentBadge ? `<span class="urgent-burst">⏰ ${escapeHtml(day.urgentBadge)}</span>` : ''}
-            ${teamEventBadgesHtml}
-          </div>
-          <div class="day-meta-bar">
-            <span>🗺️ ${escapeHtml(day.area)}</span>
-            <span>🏨 ${escapeHtml(day.hotelNote)}</span>
-          </div>
-        </button>
+            <div class="day-meta-bar">
+              <span>🗺️ ${escapeHtml(day.area)}</span>
+            </div>
+          </button>
+          ${hotelNavHtml}
+        </header>
         <div class="day-body">
           <div class="day-items">
             ${pastStopsDrawerHtml}

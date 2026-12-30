@@ -869,30 +869,106 @@ a { color: inherit; text-decoration: none; }
   filter: saturate(0.95);
 }
 
+.day-header {
+  background: var(--surface-cream);
+  border-bottom: 1.5px solid var(--border);
+}
+
+.day-section.is-collapsed .day-header {
+  border-bottom: none;
+}
+
+.day-section.is-today .day-header {
+  background: linear-gradient(90deg, #fff3e8 0%, #fffdf7 100%);
+}
+
 .day-header-btn {
   width: 100%;
   border: none;
   text-align: left;
   cursor: pointer;
-  padding: 14px 16px;
-  background: var(--surface-cream);
-  border-bottom: 1.5px solid var(--border);
+  padding: 14px 16px 10px;
+  background: transparent;
   display: flex;
   flex-direction: column;
   gap: 8px;
   transition: background 0.15s ease;
 }
 
-.day-section.is-collapsed .day-header-btn {
-  border-bottom: none;
-}
-
 .day-header-btn:hover {
-  background: #fff9ec;
+  background: rgba(255, 248, 220, 0.45);
 }
 
-.day-section.is-today .day-header-btn {
-  background: linear-gradient(90deg, #fff3e8 0%, #fffdf7 100%);
+/* 當晚飯店 Google Maps 快速導航列（固定顯示於每日表頭，收合時也能一鍵導航） */
+.day-hotel-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px 12px;
+  border-top: 1.5px dashed var(--border);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.day-hotel-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.day-hotel-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.day-hotel-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--map);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1.6px solid var(--map-hover);
+  box-shadow: 0 2px 0 rgba(19, 93, 102, 0.25);
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.day-hotel-nav-btn:hover {
+  background: var(--map-hover);
+  transform: translateY(-1px);
+}
+
+.day-hotel-park-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--parking-soft);
+  color: var(--parking);
+  border: 1.6px solid var(--parking-border);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.day-hotel-park-btn:hover {
+  background: var(--parking);
+  color: #ffffff;
 }
 
 .day-header-top {

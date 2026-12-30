@@ -298,6 +298,12 @@ export const DAYS = [
     driveBubble: '車程 30–40M',
     drivingSummary: '機場取車／接駁往市區（約 30–40 分鐘）',
     hotelNote: '入住熊本市區',
+    hotelNav: {
+      label: '熊本市區住宿（櫻町周邊）',
+      mapQuery: '熊本市中央区桜町',
+      btnText: '🧭 導航：熊本市區住宿',
+      parkingZoneId: 'sakuramachi',
+    },
     items: [
       {
         id: 'd1-arrive',
@@ -364,6 +370,12 @@ export const DAYS = [
     driveBubble: '車程 30M',
     drivingSummary: '機場往市區車程約 30 分鐘',
     hotelNote: '入住熊本 Haul Sakuramachi（連住 4 晚）',
+    hotelNav: {
+      label: '熊本 Haul Sakuramachi',
+      mapQuery: 'Haul Sakuramachi 熊本市中央区桜町',
+      btnText: '🧭 導航：Haul Sakuramachi',
+      parkingZoneId: 'sakuramachi',
+    },
     items: [
       {
         id: 'd2-monkey-arrive',
@@ -467,6 +479,12 @@ export const DAYS = [
     driveBubble: '去程 1H10M・轉點 45M',
     drivingSummary: '熊本 ⇄ 蘆北 ➔ 八代 ➔ 熊本｜ETC 過路費約 ¥2,400–¥3,000',
     hotelNote: '續住熊本 Haul Sakuramachi',
+    hotelNav: {
+      label: '熊本 Haul Sakuramachi',
+      mapQuery: 'Haul Sakuramachi 熊本市中央区桜町',
+      btnText: '🧭 導航：Haul Sakuramachi',
+      parkingZoneId: 'sakuramachi',
+    },
     items: [
       {
         id: 'd3-ashikita',
@@ -597,6 +615,12 @@ export const DAYS = [
     driveBubble: '車程 1.5H',
     drivingSummary: '熊本 ⇄ 天草走國道 57／266（天草五橋免費，過路費 ¥0；走松橋 IC 約 ¥1,000）',
     hotelNote: '續住熊本 Haul Sakuramachi',
+    hotelNav: {
+      label: '熊本 Haul Sakuramachi',
+      mapQuery: 'Haul Sakuramachi 熊本市中央区桜町',
+      btnText: '🧭 導航：Haul Sakuramachi',
+      parkingZoneId: 'sakuramachi',
+    },
     items: [
       {
         id: 'd4-seadonut',
@@ -710,6 +734,12 @@ export const DAYS = [
     driveBubble: '搭團車免自駕',
     drivingSummary: '本日搭乘 KKDAY 包團巴士，不自駕（過路費 ¥0）',
     hotelNote: '續住熊本 Haul Sakuramachi（最後一晚）',
+    hotelNav: {
+      label: '熊本 Haul Sakuramachi',
+      mapQuery: 'Haul Sakuramachi 熊本市中央区桜町',
+      btnText: '🧭 導航：Haul Sakuramachi',
+      parkingZoneId: 'sakuramachi',
+    },
     items: [
       {
         id: 'd5-meet',
@@ -779,6 +809,12 @@ export const DAYS = [
     driveBubble: '去程 1.5H・轉點 1H',
     drivingSummary: '熊本 ➔ 柳川 ➔ 鳥栖（九州道，週日 ETC 7 折約 ¥1,850–¥2,100）',
     hotelNote: '入住 Hotel Cross Base Tosu Station（1 晚）',
+    hotelNav: {
+      label: 'Hotel Cross Base Tosu Station',
+      mapQuery: 'Hotel Cross Base Tosu Station 佐賀県鳥栖市',
+      btnText: '🧭 導航：Cross Base 鳥栖',
+      parkingZoneId: 'tosu',
+    },
     items: [
       {
         id: 'd6-yanagawa-boat',
@@ -878,6 +914,12 @@ export const DAYS = [
     driveBubble: '各段約 1H',
     drivingSummary: '鳥栖 ➔ 武雄 ➔ 西海橋 ➔ 豪斯登堡（長崎道＋西九州道，約 ¥2,300–¥2,550；務必避開西海珍珠海收費道）',
     hotelNote: '入住羅蕾萊酒店 Hotel Lorelei（含早餐、免費停車、天然溫泉）',
+    hotelNav: {
+      label: '羅蕾萊酒店 Hotel Lorelei',
+      mapQuery: 'ホテルローレライ ハウステンボス',
+      btnText: '🧭 導航：羅蕾萊酒店',
+      parkingFree: true,
+    },
     items: [
       {
         id: 'd7-takeo-onsen',
@@ -985,6 +1027,12 @@ export const DAYS = [
     driveBubble: '步行 5–7M 免開車',
     drivingSummary: '步行往返飯店（約 5–7 分鐘），本日不開車（過路費 ¥0）',
     hotelNote: '續住羅蕾萊酒店 Hotel Lorelei（含早餐、天然溫泉）',
+    hotelNav: {
+      label: '羅蕾萊酒店 Hotel Lorelei',
+      mapQuery: 'ホテルローレライ ハウステンボス',
+      btnText: '🧭 導航：羅蕾萊酒店',
+      parkingFree: true,
+    },
     items: [
       {
         id: 'd8-morning',
@@ -1101,6 +1149,12 @@ export const DAYS = [
     driveBubble: '車程 26M',
     drivingSummary: '走國道 202／206 免費路段（車程約 26 分鐘，過路費 ¥0；避開西海珍珠海道）',
     hotelNote: '續住羅蕾萊酒店 Hotel Lorelei（最後一晚）',
+    hotelNav: {
+      label: '羅蕾萊酒店 Hotel Lorelei',
+      mapQuery: 'ホテルローレライ ハウステンボス',
+      btnText: '🧭 導航：羅蕾萊酒店',
+      parkingFree: true,
+    },
     items: [
       {
         id: 'd9-biopark',
@@ -1164,6 +1218,12 @@ export const DAYS = [
     driveBubble: '去程 40M・返熊本 2H',
     drivingSummary: '豪斯登堡 ➔ 宇宙科學館（40m）➔ 熊本（2h）｜西九州道＋長崎道＋九州道（約 ¥3,800–¥4,200）',
     hotelNote: '入住熊本 REF Kumamoto by VESSEL HOTELS（連住 2 晚）',
+    hotelNav: {
+      label: '熊本 REF Kumamoto by VESSEL HOTELS',
+      mapQuery: 'レフ熊本 by ベッセルホテルズ',
+      btnText: '🧭 導航：REF 熊本飯店',
+      parkingZoneId: 'shinshigai',
+    },
     items: [
       {
         id: 'd10-science',
@@ -1254,6 +1314,12 @@ export const DAYS = [
     driveBubble: '市區步行逛街',
     drivingSummary: '市區步行逛街；柴犬組約 15:00 駕車前往機場還車返台（平面道路 ¥0）',
     hotelNote: '猴子／鯨魚／小熊組續住熊本 REF Kumamoto',
+    hotelNav: {
+      label: '熊本 REF Kumamoto by VESSEL HOTELS',
+      mapQuery: 'レフ熊本 by ベッセルホテルズ',
+      btnText: '🧭 導航：REF 熊本飯店',
+      parkingZoneId: 'shinshigai',
+    },
     items: [
       {
         id: 'd11-shopping',
@@ -1347,6 +1413,12 @@ export const DAYS = [
     urgentBadge: '15:30 離開',
     drivingSummary: '市區 ➔ 動植物園 ➔ 機場（平面道路，車程約 25–30m，過路費 ¥0）',
     hotelNote: '搭乘 19:15 JX317 返抵台北（21:05）',
+    hotelNav: {
+      label: '阿蘇熊本機場（返台搭機）',
+      mapQuery: '阿蘇くまもと空港',
+      btnText: '✈️ 導航：阿蘇熊本機場',
+      isAirport: true,
+    },
     items: [
       {
         id: 'd12-zoo',
