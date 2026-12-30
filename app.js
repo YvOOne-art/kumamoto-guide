@@ -81,12 +81,29 @@ const TYPE_LABELS = {
   transport: '🚌 集合',
 };
 
+const TEAM_ICONS = {
+  shiba: 'icons/dog.png',
+  monkey: 'icons/monkey.png',
+  whale: 'icons/wheel.png',
+  bear: 'icons/bear.png',
+};
+
+function teamIconHtml(teamId, small = false) {
+  const src = TEAM_ICONS[teamId];
+  if (!src) return '';
+  return `<img class="${small ? 'team-icon-sm' : 'team-icon'}" src="${src}" alt="" />`;
+}
+
+function uiIconHtml(name, small = false) {
+  return `<img class="${small ? 'ui-icon-sm' : 'ui-icon'}" src="icons/${name}.png" alt="" />`;
+}
+
 const PARK_BTN_LABELS = {
-  htb: '🗺️ 豪斯登堡地圖＆95cm 攻略',
-  seadonut: '🗺️ 天草水族館地圖＆摸海豚',
-  biopark: '🗺️ 長崎動物園地圖＆水豚溫泉',
-  yumeginga: '🗺️ 宇宙科學館 1F–3F 地圖',
-  'kumamoto-zoo': '🗺️ 熊本動植物園地圖＆餵食秀',
+  htb: `${uiIconHtml('map')} 豪斯登堡地圖＆95cm 攻略`,
+  seadonut: `${uiIconHtml('map')} 天草水族館地圖＆摸海豚`,
+  biopark: `${uiIconHtml('map')} 長崎動物園地圖＆水豚溫泉`,
+  yumeginga: `${uiIconHtml('map')} 宇宙科學館 1F–3F 地圖`,
+  'kumamoto-zoo': `${uiIconHtml('map')} 熊本動植物園地圖＆餵食秀`,
 };
 
 // ===== App State =====
@@ -257,7 +274,7 @@ function renderHero(schedule) {
   const container = document.getElementById('nextHeroContainer');
   const { focusStop, afterFocusStop, tripEnded, jstNow } = schedule;
   const teamObj = TRIP_META.teams.find((t) => t.id === state.selectedTeam);
-  const teamScopeLabel = teamObj ? `（${teamObj.emoji} ${teamObj.name}專屬）` : '';
+  const teamScopeLabel = teamObj ? `（${teamIconHtml(teamObj.id, true)} ${teamObj.name}專屬）` : '';
 
   if (tripEnded) {
     container.innerHTML = `
@@ -289,7 +306,7 @@ function renderHero(schedule) {
   const primaryHighlight = item.highlights?.[0] || '';
 
   const parkBtnHtml = item.parkGuideId
-    ? `<button class="hero-btn hero-btn-mapguide" data-action="open-park-guide" data-park="${item.parkGuideId}">${PARK_BTN_LABELS[item.parkGuideId] || '🗺️ 查看場內地圖'}</button>`
+    ? `<button class="hero-btn hero-btn-mapguide" data-action="open-park-guide" data-park="${item.parkGuideId}">${PARK_BTN_LABELS[item.parkGuideId] || `${uiIconHtml('map')} 查看場內地圖`}</button>`
     : '';
 
   const afterHtml = afterFocusStop
@@ -306,7 +323,7 @@ function renderHero(schedule) {
     : `<div class="hero-actions">
         <a class="hero-btn hero-btn-nav" href="${gmapsDirUrl(item.mapQuery)}" target="_blank" rel="noopener">🧭 Google Maps 導航</a>
         <a class="hero-btn hero-btn-primary" href="${gmapsPlaceUrl(item.mapQuery)}" target="_blank" rel="noopener">📍 查看地點</a>
-        <button class="hero-btn hero-btn-parking" data-action="open-parking-modal" data-stop-id="${item.id}">🅿️ 找附近停車場</button>
+        <button class="hero-btn hero-btn-parking" data-action="open-parking-modal" data-stop-id="${item.id}">${uiIconHtml('parking')} 找附近停車場</button>
         ${parkBtnHtml}
       </div>`;
 
@@ -354,7 +371,7 @@ function renderItinerary() {
     teamBannerEl.innerHTML = `
       <div class="past-drawer-banner" style="background:var(--storybook-blue-soft);border-color:var(--storybook-blue-border);">
         <div class="past-drawer-text" style="color:var(--storybook-blue-deep);">
-          <span>${tObj.emoji} 目前僅顯示 <strong>${escapeHtml(tObj.name)}</strong> 的專屬行程（${escapeHtml(tObj.arriveLabel)} – ${escapeHtml(tObj.departLabel)}，共 ${visibleDays.length} 天），其他不相關組別的日期與班機已直接隱藏！</span>
+          <span>${teamIconHtml(tObj.id)} 目前僅顯示 <strong>${escapeHtml(tObj.name)}</strong> 的專屬行程（${escapeHtml(tObj.arriveLabel)} – ${escapeHtml(tObj.departLabel)}，共 ${visibleDays.length} 天），其他不相關組別的日期與班機已直接隱藏！</span>
         </div>
         <button class="past-toggle-btn" data-action="set-team" data-team="all">顯示全部 15 人</button>
       </div>
@@ -444,7 +461,7 @@ function renderItinerary() {
           : '';
 
     const teamEventBadgesHtml = (day.teamEvents || [])
-      .map((ev) => `<span class="team-sticker ${ev.teamId}">${escapeHtml(ev.label)}</span>`)
+      .map((ev) => `<span class="team-sticker ${ev.teamId}">${teamIconHtml(ev.teamId, true)} ${escapeHtml(ev.label)}</span>`)
       .join('');
 
     const itemsHtml = itemsToShow
@@ -488,7 +505,7 @@ function renderItinerary() {
 
         // Distinct team sticker (only if item has teamTag & matches filter)
         const teamStickerHtml = item.teamTag
-          ? `<span class="team-sticker ${item.teamRef || 'shiba'}">${escapeHtml(item.teamTag)}</span>`
+          ? `<span class="team-sticker ${item.teamRef || 'shiba'}">${teamIconHtml(item.teamRef || 'shiba', true)} ${escapeHtml(item.teamTag)}</span>`
           : '';
 
         const driveBubbleHtml = item.driveBubble
@@ -496,7 +513,7 @@ function renderItinerary() {
           : '';
 
         const parkMapBtnHtml = item.parkGuideId
-          ? `<button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="${item.parkGuideId}">${PARK_BTN_LABELS[item.parkGuideId] || '🗺️ 查看園區地圖'}</button>`
+          ? `<button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="${item.parkGuideId}">${PARK_BTN_LABELS[item.parkGuideId] || `${uiIconHtml('map')} 查看園區地圖`}</button>`
           : '';
 
         const altHtml =
@@ -515,7 +532,7 @@ function renderItinerary() {
                        <div class="alt-links">
                          <a class="mini-link" href="${gmapsPlaceUrl(alt.mapQuery)}" target="_blank" rel="noopener">📍 地圖</a>
                          <a class="mini-link" href="${gmapsDirUrl(alt.mapQuery)}" target="_blank" rel="noopener">🧭 導航</a>
-                         <a class="mini-link p-link" href="${gmapsNearbyParkingUrl(alt.parkingQuery || alt.mapQuery)}" target="_blank" rel="noopener">🅿️ 停車</a>
+                         <a class="mini-link p-link" href="${gmapsNearbyParkingUrl(alt.parkingQuery || alt.mapQuery)}" target="_blank" rel="noopener">${uiIconHtml('parking', true)} 停車</a>
                        </div>
                      </div>
                    `
@@ -551,7 +568,7 @@ function renderItinerary() {
             }
             ${
               item.parkingSummary
-                ? `<div class="parking-strip ${parkingClass}"><span>🅿️</span><span>${escapeHtml(item.parkingSummary)}</span></div>`
+                ? `<div class="parking-strip ${parkingClass}">${uiIconHtml('parking')}<span>${escapeHtml(item.parkingSummary)}</span></div>`
                 : ''
             }
             ${
@@ -562,7 +579,7 @@ function renderItinerary() {
                 : `<div class="stop-actions">
               <a class="action-btn btn-map" href="${gmapsPlaceUrl(item.mapQuery)}" target="_blank" rel="noopener">📍 Google 地圖</a>
               <a class="action-btn btn-dir" href="${gmapsDirUrl(item.mapQuery)}" target="_blank" rel="noopener">🧭 直接導航</a>
-              <button class="action-btn btn-parking" data-action="open-parking-modal" data-stop-id="${item.id}">🅿️ 附近停車場</button>
+              <button class="action-btn btn-parking" data-action="open-parking-modal" data-stop-id="${item.id}">${uiIconHtml('parking')} 附近停車場</button>
               ${parkMapBtnHtml}
             </div>`
             }
@@ -581,21 +598,21 @@ function renderItinerary() {
             isAirport: true,
           }
         : day.hotelNav;
-    const activeHotelNote =
+    const activeHotelNoteHtml =
       day.dayNumber === 11 && state.selectedTeam === 'shiba'
-        ? '🐕 柴犬組 19:15 JX317 返抵台北（21:05）'
-        : day.hotelNote;
+        ? `${teamIconHtml('shiba', true)} 柴犬組 19:15 JX317 返抵台北（21:05）`
+        : escapeHtml(day.hotelNote);
 
     const hotelNavHtml = activeHotelNav
       ? `<div class="day-hotel-strip">
-           <span class="day-hotel-label">${activeHotelNav.isAirport ? '✈️' : '🏨'} ${escapeHtml(activeHotelNote)}</span>
+           <span class="day-hotel-label">${activeHotelNav.isAirport ? '✈️' : '🏨'} ${activeHotelNoteHtml}</span>
            <div class="day-hotel-actions">
              <a class="day-hotel-nav-btn" href="${gmapsDirUrl(activeHotelNav.mapQuery)}" target="_blank" rel="noopener">${escapeHtml(activeHotelNav.btnText)}</a>
              ${
                activeHotelNav.parkingZoneId
-                 ? `<button type="button" class="day-hotel-park-btn" data-action="open-zone-modal" data-zone-id="${activeHotelNav.parkingZoneId}">🅿️ 飯店周邊停車</button>`
+                 ? `<button type="button" class="day-hotel-park-btn" data-action="open-zone-modal" data-zone-id="${activeHotelNav.parkingZoneId}">${uiIconHtml('parking', true)} 飯店周邊停車</button>`
                  : activeHotelNav.parkingFree
-                   ? `<span class="tag-pill" style="background:var(--free-soft);color:var(--free);border:1px solid var(--free-border);">🅿️ 免費停車</span>`
+                   ? `<span class="tag-pill" style="background:var(--free-soft);color:var(--free);border:1px solid var(--free-border);">${uiIconHtml('parking', true)} 免費停車</span>`
                    : ''
              }
            </div>
@@ -624,7 +641,7 @@ function renderItinerary() {
               ${teamEventBadgesHtml}
             </div>
             <div class="day-meta-bar">
-              <span>🗺️ ${escapeHtml(day.area)}</span>
+              <span>${uiIconHtml('map', true)} ${escapeHtml(day.area)}</span>
             </div>
           </button>
           ${hotelNavHtml}
@@ -767,14 +784,14 @@ function renderParksView() {
       <div class="stop-actions" style="margin-top:0;">
         <a class="action-btn btn-parkmap" href="${park.officialMapUrl}" target="_blank" rel="noopener">🌐 ${escapeHtml(park.officialMapLabel)}</a>
         <a class="action-btn btn-dir" href="${gmapsDirUrl(park.mapQuery)}" target="_blank" rel="noopener">🧭 Google 導航至此園區</a>
-        <a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(park.parkingQuery)}" target="_blank" rel="noopener">🅿️ 找附近停車場</a>
+        <a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(park.parkingQuery)}" target="_blank" rel="noopener">${uiIconHtml('parking')} 找附近停車場</a>
       </div>
     </div>
 
     <!-- Illustrated Interactive Park Map SVG -->
     <div class="park-svg-frame">
       <div style="font-size:12.5px;font-weight:800;color:var(--ink-soft);margin:2px 6px 8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-        <span>🗺️ 園區手繪動線示意圖（照編號 ① ➔ ② ➔ ③ ➔ ④ 順遊最省力！）</span>
+        <span>${uiIconHtml('map', true)} 園區手繪動線示意圖（照編號 ① ➔ ② ➔ ③ ➔ ④ 順遊最省力！）</span>
         <span style="color:var(--miffy-orange-deep);">手機可雙指縮放細看</span>
       </div>
       ${park.svgMap}
@@ -851,7 +868,7 @@ function renderParkingView() {
             <h3>🏨 ${escapeHtml(zone.title)} — ${escapeHtml(zone.hotelName)}</h3>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(zone.regionQuery, false)}" target="_blank" rel="noopener">🅿️ Google 搜周邊停車場</a>
+            <a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(zone.regionQuery, false)}" target="_blank" rel="noopener">${uiIconHtml('parking')} Google 搜周邊停車場</a>
             <a class="action-btn btn-map" href="${gmapsNearbyParkingUrl(zone.regionQuery, true)}" target="_blank" rel="noopener">🚐 專搜平面停車場</a>
           </div>
         </div>
@@ -909,11 +926,11 @@ function renderParkingView() {
                 </div>
                 <div style="font-weight:900;font-size:14.5px;margin-bottom:6px;">${escapeHtml(item.locationName)}</div>
                 <div class="parking-strip ${pClass}" style="margin-bottom:6px;">
-                  <span>🅿️</span><span>${escapeHtml(item.parkingSummary || '點擊搜尋周邊停車場')}</span>
+                  ${uiIconHtml('parking')}<span>${escapeHtml(item.parkingSummary || '點擊搜尋周邊停車場')}</span>
                 </div>
               </div>
               <div class="stop-actions" style="margin-top:0;">
-                <a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(item.parkingQuery || item.mapQuery, false)}" target="_blank" rel="noopener">🅿️ 附近停車場</a>
+                <a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(item.parkingQuery || item.mapQuery, false)}" target="_blank" rel="noopener">${uiIconHtml('parking')} 附近停車場</a>
                 <a class="action-btn btn-map" href="${gmapsNearbyParkingUrl(item.parkingQuery || item.mapQuery, true)}" target="_blank" rel="noopener">🚐 找平面場</a>
                 <a class="action-btn btn-dir" href="${gmapsDirUrl(item.mapQuery)}" target="_blank" rel="noopener">🧭 導航景點</a>
               </div>
@@ -967,7 +984,7 @@ function renderOverviewView() {
                 .map(
                   (t) => `
                 <tr>
-                  <td><span class="team-sticker ${t.id}">${t.emoji} ${escapeHtml(t.name)}</span></td>
+                  <td><span class="team-sticker ${t.id}">${teamIconHtml(t.id)} ${escapeHtml(t.name)}</span></td>
                   <td>${escapeHtml(t.arriveLabel)}</td>
                   <td>${escapeHtml(t.departLabel)}</td>
                   <td>${escapeHtml(t.note)}</td>
@@ -1015,7 +1032,7 @@ function renderOverviewView() {
               </div>
               <div style="font-size:15px;font-weight:900;color:var(--storybook-blue-deep);margin:4px 0 6px;">${escapeHtml(h.name)}</div>
               <div class="parking-strip ${h.parkingType === 'free' ? 'free' : ''}" style="margin-bottom:6px;">
-                <span>🅿️</span><span>${escapeHtml(h.parkingNote)}</span>
+                ${uiIconHtml('parking')}<span>${escapeHtml(h.parkingNote)}</span>
               </div>
               <p style="font-size:12.5px;color:var(--ink-soft);">🍳 ${escapeHtml(h.breakfastNote)}</p>
             </div>
@@ -1024,8 +1041,8 @@ function renderOverviewView() {
               <a class="action-btn btn-dir" href="${gmapsDirUrl(h.mapQuery)}" target="_blank" rel="noopener">🧭 導航飯店</a>
               ${
                 h.parkingZoneId
-                  ? `<button class="action-btn btn-parking" data-action="open-zone-modal" data-zone-id="${h.parkingZoneId}">🅿️ 精選停車場</button>`
-                  : `<a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(h.parkingQuery)}" target="_blank" rel="noopener">🅿️ 飯店停車場</a>`
+                  ? `<button class="action-btn btn-parking" data-action="open-zone-modal" data-zone-id="${h.parkingZoneId}">${uiIconHtml('parking')} 精選停車場</button>`
+                  : `<a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(h.parkingQuery)}" target="_blank" rel="noopener">${uiIconHtml('parking')} 飯店停車場</a>`
               }
             </div>
           </div>
@@ -1135,12 +1152,12 @@ function openParkingModalForStop(stopId) {
   const zone = item.parkingZoneId ? PARKING_ZONES.find((z) => z.id === item.parkingZoneId) : null;
   const baseQuery = item.parkingQuery || item.mapQuery;
 
-  document.getElementById('parkingModalTitle').textContent = `🅿️ ${item.locationName} 附近停車場`;
+  document.getElementById('parkingModalTitle').innerHTML = `${uiIconHtml('parking')} ${escapeHtml(item.locationName)} 附近停車場`;
   const pClass = item.parkingStatus === 'free' ? 'free' : item.parkingStatus === 'none' ? 'none' : '';
 
   const zoneHtml = zone
     ? `
-      <div style="font-weight:900;font-size:14px;margin-top:4px;">📋 手冊精選：${escapeHtml(zone.title)}周邊停車場（${zone.lots.length} 處）</div>
+      <div style="font-weight:900;font-size:14px;margin-top:4px;">${uiIconHtml('list', true)} 手冊精選：${escapeHtml(zone.title)}周邊停車場（${zone.lots.length} 處）</div>
       ${zone.lots
         .map(
           (lot) => `
@@ -1164,7 +1181,7 @@ function openParkingModalForStop(stopId) {
 
   document.getElementById('parkingModalBody').innerHTML = `
     <div class="parking-strip ${pClass}" style="margin-bottom:0;">
-      <span>🅿️</span><span>${escapeHtml(item.parkingSummary || '可使用下方按鈕直接於 Google Maps 搜尋周邊停車場')}</span>
+      ${uiIconHtml('parking')}<span>${escapeHtml(item.parkingSummary || '可使用下方按鈕直接於 Google Maps 搜尋周邊停車場')}</span>
     </div>
     <div class="family-callout" style="margin-bottom:0;">
       <span>🚐</span>
@@ -1172,7 +1189,7 @@ function openParkingModalForStop(stopId) {
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;">
       <a class="action-btn btn-dir" style="background:var(--parking);" href="${gmapsNearbyParkingUrl(baseQuery, false)}" target="_blank" rel="noopener">
-        🅿️ 開啟 Google Maps 搜尋「附近停車場 (駐車場)」
+        ${uiIconHtml('parking')} 開啟 Google Maps 搜尋「附近停車場 (駐車場)」
       </a>
       <a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(baseQuery, true)}" target="_blank" rel="noopener">
         🚐 專找大車友善「平面／投幣停車場 (コインパーキング)」
@@ -1189,11 +1206,11 @@ function openParkingModalForStop(stopId) {
 function openParkingModalForZone(zoneId) {
   const zone = PARKING_ZONES.find((z) => z.id === zoneId);
   if (!zone) return;
-  document.getElementById('parkingModalTitle').textContent = `🅿️ ${zone.title}（${zone.hotelName}）`;
+  document.getElementById('parkingModalTitle').innerHTML = `${uiIconHtml('parking')} ${escapeHtml(zone.title)}（${escapeHtml(zone.hotelName)}）`;
   document.getElementById('parkingModalBody').innerHTML = `
     <p style="font-size:13.5px;color:var(--ink-soft);">${escapeHtml(zone.summary)}</p>
     <div class="stop-actions" style="margin-top:0;">
-      <a class="action-btn btn-dir" style="background:var(--parking);" href="${gmapsNearbyParkingUrl(zone.regionQuery, false)}" target="_blank" rel="noopener">🅿️ Google 搜周邊停車場</a>
+      <a class="action-btn btn-dir" style="background:var(--parking);" href="${gmapsNearbyParkingUrl(zone.regionQuery, false)}" target="_blank" rel="noopener">${uiIconHtml('parking')} Google 搜周邊停車場</a>
       <a class="action-btn btn-parking" href="${gmapsNearbyParkingUrl(zone.regionQuery, true)}" target="_blank" rel="noopener">🚐 專找平面停車場</a>
     </div>
     ${zone.lots

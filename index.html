@@ -26,10 +26,10 @@
 
       <!-- Tablet / Desktop Navigation -->
       <nav class="desktop-nav" aria-label="主要導覽">
-        <button class="desktop-nav-btn active" data-action="switch-tab" data-tab="itinerary">📅 每日行程</button>
-        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="maps">🗺️ 園區地圖</button>
-        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="parking">🅿️ 找停車場</button>
-        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="overview">📋 總覽清單</button>
+        <button class="desktop-nav-btn active" data-action="switch-tab" data-tab="itinerary"><img class="nav-icon-inline" src="icons/calender.png" alt="" />每日行程</button>
+        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="maps"><img class="nav-icon-inline" src="icons/map.png" alt="" />園區地圖</button>
+        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="parking"><img class="nav-icon-inline" src="icons/parking.png" alt="" />找停車場</button>
+        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="overview"><img class="nav-icon-inline" src="icons/list.png" alt="" />總覽清單</button>
       </nav>
 
       <button class="clock-pill" id="clockBtn" data-action="open-sim" title="點擊切換即時時間或模擬旅途中日期">
@@ -45,10 +45,10 @@
       <div class="jump-row-top">
         <div class="team-filter-row" role="group" aria-label="選擇組別（不相關組別將直接隱藏）">
           <button class="team-chip active" data-action="set-team" data-team="all">🐾 全部 15 人</button>
-          <button class="team-chip" data-action="set-team" data-team="shiba">🐕 柴犬組</button>
-          <button class="team-chip" data-action="set-team" data-team="monkey">🐒 猴子組</button>
-          <button class="team-chip" data-action="set-team" data-team="whale">🐳 鯨魚組</button>
-          <button class="team-chip" data-action="set-team" data-team="bear">🐻 小熊組</button>
+          <button class="team-chip" data-action="set-team" data-team="shiba"><img class="team-icon" src="icons/dog.png" alt="" />柴犬組</button>
+          <button class="team-chip" data-action="set-team" data-team="monkey"><img class="team-icon" src="icons/monkey.png" alt="" />猴子組</button>
+          <button class="team-chip" data-action="set-team" data-team="whale"><img class="team-icon" src="icons/wheel.png" alt="" />鯨魚組</button>
+          <button class="team-chip" data-action="set-team" data-team="bear"><img class="team-icon" src="icons/bear.png" alt="" />小熊組</button>
         </div>
         <button class="collapse-all-btn" id="toggleAllCollapseBtn" data-action="toggle-all-collapse">📁 全部收合</button>
       </div>
@@ -116,7 +116,7 @@
                 <span><strong>橘色菜單卡片（🍽️）</strong>：餐廳、美食與超市採買</span>
               </div>
               <div style="display:flex;align-items:center;gap:7px;">
-                <span class="team-sticker shiba" style="padding:1px 7px;font-size:10.5px;">🐕 組別貼紙</span>
+                <span class="team-sticker shiba" style="padding:2px 8px;font-size:10.5px;"><img class="team-icon-sm" src="icons/dog.png" alt="" />組別貼紙</span>
                 <span><strong>虛線動物貼紙</strong>：各組專屬抵離動態</span>
               </div>
             </div>
@@ -124,7 +124,7 @@
 
           <!-- Expanded Tablet/Desktop 5-Park Map Quick Links -->
           <div class="sidebar-card tablet-expanded-only">
-            <div class="sidebar-card-title"><span>🗺️ 五大園區地圖＆表演快開</span></div>
+            <div class="sidebar-card-title"><span><img class="ui-icon" src="icons/map.png" alt="" /> 五大園區地圖＆表演快開</span></div>
             <div style="display:flex;flex-direction:column;gap:7px;">
               <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="htb">🏰 豪斯登堡場內地圖＆95cm</button>
               <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="seadonut">🐬 天草水族館地圖＆摸海豚</button>
@@ -155,7 +155,7 @@
     <!-- TAB 2: FIVE PARK MAPS, ROUTES & SHOWS -->
     <section class="view-panel" id="view-maps">
       <div class="section-header-card">
-        <div class="section-kicker">🗺️ 五大必玩樂園・水族館・動物園・科學館</div>
+        <div class="section-kicker"><img class="ui-icon" src="icons/map.png" alt="" /> 五大必玩樂園・水族館・動物園・科學館</div>
         <h2 class="section-title">場內地圖、建議逛法動線與表演時間</h2>
         <p class="section-desc">點選下方場館即可切換手繪動線圖、表演／餵食互動時間表、官方地圖連結與附近停車場！</p>
       </div>
@@ -166,7 +166,7 @@
     <!-- TAB 3: NEARBY PARKING FINDER -->
     <section class="view-panel" id="view-parking">
       <div class="parking-search-box">
-        <div class="section-kicker" style="color:var(--parking);">🅿️ 景點與飯店附近停車場快搜</div>
+        <div class="section-kicker" style="color:var(--parking);"><img class="ui-icon" src="icons/parking.png" alt="" /> 景點與飯店附近停車場快搜</div>
         <h2 class="section-title">找附近停車場・大車免煩惱</h2>
         <p class="section-desc">輸入任何熊本、天草、柳川、鳥栖、武雄或長崎景點名稱，一鍵用 Google Maps 搜尋周邊停車場或平面投幣場。</p>
         <form class="parking-search-form" id="parkingQuickForm">
@@ -177,7 +177,7 @@
             placeholder="例如：熊本城、櫻町熊本、勝烈亭、柳川遊船、武雄溫泉..."
           />
           <div class="parking-search-btns">
-            <button type="submit" class="action-btn btn-dir" style="background:var(--parking);">🅿️ 搜附近停車場</button>
+            <button type="submit" class="action-btn btn-dir" style="background:var(--parking);"><img class="ui-icon" src="icons/parking.png" alt="" /> 搜附近停車場</button>
             <button type="button" id="parkingQuickFlatBtn" class="action-btn btn-parking">🚐 專找平面停車場</button>
           </div>
         </form>
@@ -217,19 +217,19 @@
   <!-- Mobile Sticky Bottom Tab Bar -->
   <nav class="mobile-bottom-nav" aria-label="手機底部導覽">
     <button class="bottom-nav-btn active" data-action="switch-tab" data-tab="itinerary">
-      <span class="nav-icon">📅</span>
+      <img class="nav-icon-img" src="icons/calender.png" alt="" />
       <span>行程</span>
     </button>
     <button class="bottom-nav-btn" data-action="switch-tab" data-tab="maps">
-      <span class="nav-icon">🗺️</span>
+      <img class="nav-icon-img" src="icons/map.png" alt="" />
       <span>園區地圖</span>
     </button>
     <button class="bottom-nav-btn" data-action="switch-tab" data-tab="parking">
-      <span class="nav-icon">🅿️</span>
+      <img class="nav-icon-img" src="icons/parking.png" alt="" />
       <span>停車場</span>
     </button>
     <button class="bottom-nav-btn" data-action="switch-tab" data-tab="overview">
-      <span class="nav-icon">📋</span>
+      <img class="nav-icon-img" src="icons/list.png" alt="" />
       <span>總覽清單</span>
     </button>
   </nav>
@@ -238,7 +238,7 @@
   <div class="modal-backdrop" id="parkingModal" role="dialog" aria-modal="true" aria-labelledby="parkingModalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title" id="parkingModalTitle">🅿️ 附近停車場</div>
+        <div class="modal-title" id="parkingModalTitle"><img class="ui-icon" src="icons/parking.png" alt="" /> 附近停車場</div>
         <button class="modal-close" data-action="close-modal" data-modal="parkingModal" aria-label="關閉">×</button>
       </div>
       <div class="modal-body" id="parkingModalBody"></div>

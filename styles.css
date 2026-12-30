@@ -178,6 +178,68 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ===== Custom Hand-Drawn Image Icons ===== */
+.nav-icon-inline {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.nav-icon-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.15s ease;
+}
+
+.bottom-nav-btn.active .nav-icon-img {
+  transform: scale(1.08);
+}
+
+.team-icon {
+  height: 19px;
+  width: auto;
+  max-width: 28px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.team-icon-sm {
+  height: 15px;
+  width: auto;
+  max-width: 22px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.ui-icon {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: -4px;
+  flex-shrink: 0;
+}
+
+.ui-icon-sm {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: -3px;
+  flex-shrink: 0;
 }
 
 .desktop-nav-btn:hover {
@@ -1605,9 +1667,10 @@ tr:last-child td { border-bottom: none; }
   justify-content: center;
   gap: 2px;
   color: var(--ink-muted);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   cursor: pointer;
+  padding-top: 2px;
 }
 .bottom-nav-btn .nav-icon { font-size: 19px; line-height: 1.1; }
 .bottom-nav-btn.active { color: var(--miffy-orange-deep); }
@@ -1699,7 +1762,8 @@ tr:last-child td { border-bottom: none; }
   body { padding-bottom: 36px; }
   .mobile-bottom-nav { display: none; }
   .desktop-nav { display: inline-flex; }
-  .desktop-nav-btn { padding: 5px 9px; font-size: 12.5px; }
+  .desktop-nav-btn { padding: 5px 8px; font-size: 12px; gap: 4px; }
+  .desktop-nav-btn .nav-icon-inline { width: 19px; height: 19px; }
   .brand-title { font-size: 15.5px; }
 
   .app-shell { padding: 18px 22px 40px; }
@@ -1749,8 +1813,10 @@ tr:last-child td { border-bottom: none; }
    DESKTOP BREAKPOINT (>= 1180px): 寬螢幕完整展開
    ========================================================================= */
 @media (min-width: 1180px) {
-  .desktop-nav-btn { padding: 6px 14px; font-size: 14px; }
+  .desktop-nav-btn { padding: 6px 14px; font-size: 14px; gap: 6px; }
+  .desktop-nav-btn .nav-icon-inline { width: 22px; height: 22px; }
   .brand-title { font-size: 17.5px; }
-  .date-jump-pill { padding: 4px 8.5px; font-size: 11.5px; gap: 4px; }
+  .pinned-date-strip { gap: 4.5px; }
+  .date-jump-pill { padding: 4px 7px; font-size: 11px; gap: 3.5px; }
   .itinerary-layout { grid-template-columns: 306px minmax(0, 1fr); gap: 18px 26px; }
 }
