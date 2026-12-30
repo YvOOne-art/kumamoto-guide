@@ -3,161 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#fcf6e8" />
-  <title>2027 九州熊本・西九州 12 日親子自駕手冊</title>
+  <meta name="theme-color" content="#fffcf2" />
+  <title>2027熊本之旅</title>
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sticky Top Header -->
+  <!-- Slim Sticky Top Header (No top nav tabs — bottom nav stays at the bottom!) -->
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <img class="brand-icon" src="icon.jpg" alt="米菲兔與熊本熊熊本城圖示" width="42" height="42" />
+        <img class="brand-icon" src="icon.jpg" alt="2027熊本之旅" width="40" height="40" />
         <div class="brand-text">
-          <div class="brand-title">九州熊本親子手冊</div>
-          <div class="brand-sub">2027/01/12–01/23｜15 人</div>
+          <div class="brand-title">2027熊本之旅</div>
+          <div class="brand-sub">2027.01.12 — 01.23｜15 人</div>
         </div>
       </div>
 
-      <!-- Tablet / Desktop Navigation -->
-      <nav class="desktop-nav" aria-label="主要導覽">
-        <button class="desktop-nav-btn active" data-action="switch-tab" data-tab="itinerary"><img class="nav-icon-inline" src="icons/calender.png" alt="" />每日行程</button>
-        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="maps"><img class="nav-icon-inline" src="icons/map.png" alt="" />園區地圖</button>
-        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="parking"><img class="nav-icon-inline" src="icons/parking.png" alt="" />找停車場</button>
-        <button class="desktop-nav-btn" data-action="switch-tab" data-tab="overview"><img class="nav-icon-inline" src="icons/list.png" alt="" />總覽清單</button>
-      </nav>
-
-      <button class="clock-pill" id="clockBtn" data-action="open-sim" title="點擊切換即時時間或模擬旅途中日期">
-        <span class="live-dot"></span>
-        <span>日本時間</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="clock-pill" id="clockBtn" data-action="open-sim" title="點擊切換即時時間或模擬旅途中日期">
+          <span class="live-dot"></span>
+          <span>日本時間</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- PINNED STICKY QUICK-JUMP BAR: 組別切換 ＋ 日期快速跳轉 ＋ 全部收合 -->
-  <div class="sticky-jump-bar" id="stickyJumpBar">
-    <div class="sticky-jump-inner">
-      <div class="jump-row-top">
-        <div class="team-filter-row" role="group" aria-label="選擇組別（不相關組別將直接隱藏）">
-          <button class="team-chip active" data-action="set-team" data-team="all">🐾 全部 15 人</button>
-          <button class="team-chip" data-action="set-team" data-team="shiba"><img class="team-icon" src="icons/dog.png" alt="" />柴犬組</button>
-          <button class="team-chip" data-action="set-team" data-team="monkey"><img class="team-icon" src="icons/monkey.png" alt="" />猴子組</button>
-          <button class="team-chip" data-action="set-team" data-team="whale"><img class="team-icon" src="icons/wheel.png" alt="" />鯨魚組</button>
-          <button class="team-chip" data-action="set-team" data-team="bear"><img class="team-icon" src="icons/bear.png" alt="" />小熊組</button>
-        </div>
-        <button class="collapse-all-btn" id="toggleAllCollapseBtn" data-action="toggle-all-collapse">📁 全部收合</button>
-      </div>
-      <div class="pinned-date-strip" id="pinnedDateStrip" aria-label="日期快速跳轉"></div>
-    </div>
-  </div>
-
-  <!-- Simulation Mode Banner -->
+  <!-- Simulation Mode Banner (Only visible when simulating) -->
   <div class="sim-bar" id="simBar" hidden>
     <div class="sim-bar-inner">
       <span id="simBarText">模擬時間模式中</span>
-      <button class="sim-reset-btn" data-action="reset-sim">切回即時時間</button>
+      <button type="button" class="sim-reset-btn" data-action="reset-sim">切回即時時間</button>
     </div>
   </div>
 
-  <!-- Main Workspace -->
+  <!-- Main Notebook Workspace -->
   <main class="app-shell">
-    <!-- TAB 1: ITINERARY -->
+    <!-- TAB 1: DAILY ITINERARY (Warm-Yellow Notebook Timeline, Non-Sticky Date Track) -->
     <section class="view-panel active" id="view-itinerary">
-      <!-- Storybook Welcome Banner (參考 風格參考.png!) -->
-      <div class="storybook-banner">
-        <div class="banner-center">
-          <div class="banner-kicker">KUMAMOTO ✈</div>
-          <h1 class="banner-main-title">九州熊本</h1>
-          <div class="banner-date-line">2027/01/12 (TUE) – 01/23 (SAT)</div>
-          <div class="banner-sub-chips">
-            <span class="banner-mini-chip">👨‍👩‍👧‍👦 8 大人・7 小孩</span>
-          </div>
-        </div>
-      </div>
-
       <div class="itinerary-layout">
-        <!-- Next-Up Live Hero Card (First on Mobile, Top-Right on Tablet/Desktop) -->
-        <div class="hero-slot" id="nextHeroContainer"></div>
+        <!-- Main Column (Date Timeline NOT Sticky -> Taped Day Card -> Vertical Dotted Timeline) -->
+        <div class="itinerary-main">
+          <!-- Section Heading + Quick Filter -->
+          <div class="sec-heading-row">
+            <div class="sec-heading">
+              <span class="sec-ico-circle"><img src="icons/calender.png" alt="" /></span>
+              <h1>每日行程</h1>
+            </div>
+            <div class="sec-heading-right">
+              <button type="button" class="mini-nb-btn" id="jumpFocusBtn" data-action="select-day" hidden>回最近</button>
+              <button type="button" class="mini-nb-btn" id="foodOnlyBtn" data-action="toggle-food">🍽️ 餐廳</button>
+            </div>
+          </div>
 
-        <!-- Sidebar (Compact Controls on Mobile; Sticky Expanded Rail on Tablet & Desktop) -->
+          <!-- Team Selector Row (Normal flow, not sticky) -->
+          <div class="team-row" role="group" aria-label="選擇組別（不相關組別直接隱藏）">
+            <button type="button" class="team-chip active" data-action="set-team" data-team="all">🐾 全部 15 人</button>
+            <button type="button" class="team-chip" data-action="set-team" data-team="shiba"><img class="team-icon" src="icons/dog.png" alt="" />柴犬組</button>
+            <button type="button" class="team-chip" data-action="set-team" data-team="monkey"><img class="team-icon" src="icons/monkey.png" alt="" />猴子組</button>
+            <button type="button" class="team-chip" data-action="set-team" data-team="whale"><img class="team-icon" src="icons/wheel.png" alt="" />鯨魚組</button>
+            <button type="button" class="team-chip" data-action="set-team" data-team="bear"><img class="team-icon" src="icons/bear.png" alt="" />小熊組</button>
+          </div>
+
+          <!-- Horizontal Connected Circle Date Timeline (NOT Sticky!) -->
+          <div class="date-timeline-scroll" id="dateTimelineScroll">
+            <div class="date-timeline-track" id="dateTimelineTrack" role="tablist" aria-label="選擇日期"></div>
+          </div>
+
+          <!-- Taped Day Summary Card -->
+          <div id="tapedDayCard"></div>
+
+          <!-- Compact In-Day Search Bar + Stop Count -->
+          <div class="nb-search-bar">
+            <span aria-hidden="true">🔍</span>
+            <input type="search" id="daySearchInput" placeholder="搜尋今日景點、餐廳、交通..." autocomplete="off" />
+            <span class="stop-count-badge" id="stopCountBadge">0 站</span>
+          </div>
+
+          <!-- Past Stops Auto-Hide Toggle -->
+          <div id="pastStopsBar"></div>
+
+          <!-- Vertical Dotted Timeline (Minimal Cards) -->
+          <div class="v-timeline" id="vTimeline"></div>
+        </div>
+
+        <!-- Expanded Tablet/Desktop Utility Sidebar -->
         <aside class="itinerary-sidebar">
-          <div class="sidebar-card">
+          <div class="nb-card">
             <div class="sidebar-card-title">
-              <span>過去行程與類型篩選</span>
-              <button style="border:none;background:none;color:var(--miffy-orange-deep);font-size:12px;font-weight:800;cursor:pointer;" data-action="open-sim">⏱️ 模擬日期</button>
+              <span>過去行程與類型</span>
+              <button type="button" class="text-action-btn" data-action="open-sim">⏱️ 模擬日期</button>
             </div>
-            <div class="segmented" role="group" aria-label="過去行程顯示方式">
-              <button class="seg-btn active" data-action="set-past-mode" data-mode="hide">自動隱藏</button>
-              <button class="seg-btn" data-action="set-past-mode" data-mode="dim">低亮度</button>
-              <button class="seg-btn" data-action="set-past-mode" data-mode="all">顯示全部</button>
+            <div class="sub-seg" role="group" aria-label="過去行程顯示方式">
+              <button type="button" class="sub-seg-btn active" data-action="set-past-mode" data-mode="hide">自動隱藏</button>
+              <button type="button" class="sub-seg-btn" data-action="set-past-mode" data-mode="dim">低亮度</button>
+              <button type="button" class="sub-seg-btn" data-action="set-past-mode" data-mode="all">顯示全部</button>
             </div>
-            <div class="cat-filter-row" role="group" aria-label="行程類型篩選">
-              <button class="cat-pill active" data-action="set-category" data-cat="all">全部行程</button>
-              <button class="cat-pill" data-action="set-category" data-cat="spot">🎡 景點＆交通</button>
-              <button class="cat-pill" data-action="set-category" data-cat="food">🍽️ 只看餐廳美食</button>
-            </div>
-          </div>
-
-          <!-- Legend Card showing clear difference between Restaurant & Team -->
-          <div class="sidebar-card tablet-expanded-only">
-            <div class="sidebar-card-title"><span>🎨 圖示區分說明</span></div>
-            <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--ink-soft);">
-              <div style="display:flex;align-items:center;gap:7px;">
-                <span style="width:12px;height:12px;border-radius:3px;background:var(--storybook-blue);flex-shrink:0;"></span>
-                <span><strong>藍色邊框卡片</strong>：景點、體驗、住宿與交通</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:7px;">
-                <span style="width:12px;height:12px;border-radius:3px;background:var(--miffy-orange);flex-shrink:0;"></span>
-                <span><strong>橘色菜單卡片（🍽️）</strong>：餐廳、美食與超市採買</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:7px;">
-                <span class="team-sticker shiba" style="padding:2px 8px;font-size:10.5px;"><img class="team-icon-sm" src="icons/dog.png" alt="" />組別貼紙</span>
-                <span><strong>虛線動物貼紙</strong>：各組專屬抵離動態</span>
-              </div>
+            <div class="cat-row" role="group" aria-label="行程類型篩選">
+              <button type="button" class="mini-nb-btn active" data-action="set-category" data-cat="all">全部</button>
+              <button type="button" class="mini-nb-btn" data-action="set-category" data-cat="spot">🎡 景點</button>
+              <button type="button" class="mini-nb-btn" data-action="set-category" data-cat="food">🍽️ 餐廳</button>
             </div>
           </div>
 
-          <!-- Expanded Tablet/Desktop 5-Park Map Quick Links -->
-          <div class="sidebar-card tablet-expanded-only">
-            <div class="sidebar-card-title"><span><img class="ui-icon" src="icons/map.png" alt="" /> 五大園區地圖＆表演快開</span></div>
-            <div style="display:flex;flex-direction:column;gap:7px;">
-              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="htb">🏰 豪斯登堡場內地圖＆95cm</button>
-              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="seadonut">🐬 天草水族館地圖＆摸海豚</button>
-              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="biopark">🦘 長崎動物園地圖＆水豚溫泉</button>
-              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="yumeginga">🚀 宇宙科學館 1F–3F 地圖</button>
-              <button class="action-btn btn-parkmap" data-action="open-park-guide" data-park="kumamoto-zoo">🦒 熊本動植物園地圖＆餵食秀</button>
+          <div class="nb-card tablet-expanded-only">
+            <div class="sidebar-card-title"><span><img class="ui-icon" src="icons/map.png" alt="" /> 五大園區地圖快開</span></div>
+            <div class="sidebar-btn-stack">
+              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="htb">🏰 豪斯登堡地圖＆95cm</button>
+              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="seadonut">🐬 天草水族館＆摸海豚</button>
+              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="biopark">🦘 長崎動物園＆水豚溫泉</button>
+              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="yumeginga">🚀 宇宙科學館 1F–3F</button>
+              <button type="button" class="nb-pill-btn yellow" data-action="open-park-guide" data-park="kumamoto-zoo">🦒 熊本動植物園＆餵食秀</button>
+            </div>
+          </div>
+
+          <div class="nb-card tablet-expanded-only">
+            <div class="sidebar-card-title"><span>🎨 圖示區分</span></div>
+            <div class="legend-stack">
+              <div><span class="leg-dot mint"></span> <strong>白色卡片</strong>：景點、體驗、交通住宿</div>
+              <div><span class="leg-dot food"></span> <strong>暖橘卡片</strong>：餐廳、美食與採買</div>
+              <div><span class="team-sticker shiba" style="padding:1px 7px;font-size:10.5px;"><img class="team-icon-sm" src="icons/dog.png" alt="" />組別</span> 虛線貼紙：各組專屬動態</div>
             </div>
           </div>
         </aside>
-
-        <!-- Main Itinerary Column -->
-        <div class="itinerary-main">
-          <!-- Team Active Filter Notice -->
-          <div id="teamFilterBanner"></div>
-
-          <!-- Auto-Hidden Past Days Banner -->
-          <div id="pastDaysBanner"></div>
-
-          <!-- Active & Upcoming Days Stack -->
-          <div class="days-stack" id="daysStack"></div>
-
-          <!-- Past Days Section -->
-          <div id="pastDaysSection"></div>
-        </div>
       </div>
     </section>
 
     <!-- TAB 2: FIVE PARK MAPS, ROUTES & SHOWS -->
     <section class="view-panel" id="view-maps">
-      <div class="section-header-card">
-        <div class="section-kicker"><img class="ui-icon" src="icons/map.png" alt="" /> 五大必玩樂園・水族館・動物園・科學館</div>
-        <h2 class="section-title">場內地圖、建議逛法動線與表演時間</h2>
-        <p class="section-desc">點選下方場館即可切換手繪動線圖、表演／餵食互動時間表、官方地圖連結與附近停車場！</p>
+      <div class="sec-heading-row">
+        <div class="sec-heading">
+          <span class="sec-ico-circle"><img src="icons/map.png" alt="" /></span>
+          <h2>園區地圖與表演</h2>
+        </div>
       </div>
       <div class="park-switcher" id="parkSwitcher" role="tablist" aria-label="選擇場館地圖"></div>
       <div id="parkGuideContent"></div>
@@ -165,44 +147,34 @@
 
     <!-- TAB 3: NEARBY PARKING FINDER -->
     <section class="view-panel" id="view-parking">
-      <div class="parking-search-box">
-        <div class="section-kicker" style="color:var(--parking);"><img class="ui-icon" src="icons/parking.png" alt="" /> 景點與飯店附近停車場快搜</div>
-        <h2 class="section-title">找附近停車場・大車免煩惱</h2>
-        <p class="section-desc">輸入任何熊本、天草、柳川、鳥栖、武雄或長崎景點名稱，一鍵用 Google Maps 搜尋周邊停車場或平面投幣場。</p>
+      <div class="sec-heading-row">
+        <div class="sec-heading">
+          <span class="sec-ico-circle"><img src="icons/parking.png" alt="" /></span>
+          <h2>找附近停車場</h2>
+        </div>
+      </div>
+
+      <div class="nb-card" style="background:var(--yellow-pale);margin-bottom:14px;">
+        <p style="font-size:13px;color:var(--ink-soft);margin-bottom:10px;">輸入任何熊本、天草、柳川、鳥栖、武雄或長崎景點名稱，一鍵用 Google Maps 搜尋周邊或平面停車場。</p>
         <form class="parking-search-form" id="parkingQuickForm">
-          <input
-            type="text"
-            id="parkingQuickInput"
-            class="parking-input"
-            placeholder="例如：熊本城、櫻町熊本、勝烈亭、柳川遊船、武雄溫泉..."
-          />
-          <div class="parking-search-btns">
-            <button type="submit" class="action-btn btn-dir" style="background:var(--parking);"><img class="ui-icon" src="icons/parking.png" alt="" /> 搜附近停車場</button>
-            <button type="button" id="parkingQuickFlatBtn" class="action-btn btn-parking">🚐 專找平面停車場</button>
+          <input type="text" id="parkingQuickInput" class="nb-text-input" placeholder="例如：熊本城、櫻町熊本、勝烈亭、柳川遊船..." />
+          <div class="nb-btn-row">
+            <button type="submit" class="nb-pill-btn yellow"><img class="ui-icon" src="icons/parking.png" alt="" /> 搜附近停車場</button>
+            <button type="button" id="parkingQuickFlatBtn" class="nb-pill-btn blue">🚐 專找平面停車場</button>
           </div>
         </form>
       </div>
 
-      <div class="family-callout" style="margin-bottom:14px;">
-        <span>🚐</span>
-        <div>
-          <strong>大型車共通提醒（Alphard / Noah / Voxy / Serena）：</strong>
-          車高約 1.85–1.95m，進場前務必核對現場立牌的<strong>車高上限（需 2.0m–2.1m 以上，避開 1.55m 機械塔）</strong>及<strong>白天／夜間最大料金是否分開計算</strong>；多車建議先於飯店外讓家人與行李下車再各自停放。
-        </div>
+      <div class="nb-note-box">
+        🚐 <strong>大型車共通提醒（Alphard / Noah / Voxy / Serena）：</strong>車高約 1.85–1.95m，進場前務必核對現場立牌的<strong>車高上限（需 2.0m–2.1m 以上，避開 1.55m 機械塔）</strong>；多車建議先於飯店外下客與行李再停車。
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
-        <div class="segmented" style="grid-template-columns:repeat(2,1fr);max-width:420px;width:100%;">
-          <button class="seg-btn active" data-action="set-parking-tab" data-sub="hotels">🏨 三間無免費停車飯店精選</button>
-          <button class="seg-btn" data-action="set-parking-tab" data-sub="attractions">🎡 12 天所有景點停車總覽</button>
+      <div class="parking-toolbar">
+        <div class="sub-seg" style="max-width:400px;width:100%;margin-bottom:0;">
+          <button type="button" class="sub-seg-btn active" data-action="set-parking-tab" data-sub="hotels">🏨 三間飯店精選</button>
+          <button type="button" class="sub-seg-btn" data-action="set-parking-tab" data-sub="attractions">🎡 12 天所有景點</button>
         </div>
-        <input
-          type="search"
-          id="parkingFilterInput"
-          class="parking-input"
-          style="max-width:280px;padding:9px 13px;font-size:13.5px;"
-          placeholder="篩選景點、飯店或停車場名稱..."
-        />
+        <input type="search" id="parkingFilterInput" class="nb-text-input" style="max-width:260px;" placeholder="篩選景點、飯店或停車場..." />
       </div>
 
       <div id="parkingContent"></div>
@@ -210,59 +182,69 @@
 
     <!-- TAB 4: OVERVIEW, HOTELS, TOLLS & CHECKLIST -->
     <section class="view-panel" id="view-overview">
+      <div class="sec-heading-row">
+        <div class="sec-heading">
+          <span class="sec-ico-circle"><img src="icons/list.png" alt="" /></span>
+          <h2>總覽與出發前清單</h2>
+        </div>
+      </div>
       <div id="overviewContent"></div>
     </section>
   </main>
 
-  <!-- Mobile Sticky Bottom Tab Bar -->
-  <nav class="mobile-bottom-nav" aria-label="手機底部導覽">
-    <button class="bottom-nav-btn active" data-action="switch-tab" data-tab="itinerary">
-      <img class="nav-icon-img" src="icons/calender.png" alt="" />
-      <span>行程</span>
-    </button>
-    <button class="bottom-nav-btn" data-action="switch-tab" data-tab="maps">
-      <img class="nav-icon-img" src="icons/map.png" alt="" />
-      <span>園區地圖</span>
-    </button>
-    <button class="bottom-nav-btn" data-action="switch-tab" data-tab="parking">
-      <img class="nav-icon-img" src="icons/parking.png" alt="" />
-      <span>停車場</span>
-    </button>
-    <button class="bottom-nav-btn" data-action="switch-tab" data-tab="overview">
-      <img class="nav-icon-img" src="icons/list.png" alt="" />
-      <span>總覽清單</span>
-    </button>
+  <!-- Fixed Bottom Tab Bar (Always Stays at Bottom Across All Viewports!) -->
+  <nav class="bottom-nav-dock" aria-label="底部主導覽">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bottom-nav-btn active" data-action="switch-tab" data-tab="itinerary">
+        <img class="nav-icon-img" src="icons/calender.png" alt="" />
+        <span>行程</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-action="switch-tab" data-tab="maps">
+        <img class="nav-icon-img" src="icons/map.png" alt="" />
+        <span>園區地圖</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-action="switch-tab" data-tab="parking">
+        <img class="nav-icon-img" src="icons/parking.png" alt="" />
+        <span>停車場</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-action="switch-tab" data-tab="overview">
+        <img class="nav-icon-img" src="icons/list.png" alt="" />
+        <span>總覽清單</span>
+      </button>
+    </div>
   </nav>
 
-  <!-- Nearby Parking Modal / Bottom Sheet -->
-  <div class="modal-backdrop" id="parkingModal" role="dialog" aria-modal="true" aria-labelledby="parkingModalTitle">
+  <!-- Stop Detail / Nearby Parking Modal (Bottom Sheet on Mobile, Centered Modal on Tablet/Desktop) -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
     <div class="modal-sheet">
+      <div class="sheet-handle"></div>
       <div class="modal-head">
-        <div class="modal-title" id="parkingModalTitle"><img class="ui-icon" src="icons/parking.png" alt="" /> 附近停車場</div>
-        <button class="modal-close" data-action="close-modal" data-modal="parkingModal" aria-label="關閉">×</button>
+        <div class="modal-title" id="detailModalTitle">詳情</div>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="detailModal" aria-label="關閉">×</button>
       </div>
-      <div class="modal-body" id="parkingModalBody"></div>
+      <div class="modal-body" id="detailModalBody"></div>
     </div>
   </div>
 
   <!-- Time Simulator Modal -->
-  <div class="modal-backdrop" id="simModal" role="dialog" aria-modal="true" aria-labelledby="simModalTitle">
+  <div class="modal-backdrop" id="simModal" role="dialog" aria-modal="true" aria-labelledby="simModalTitle" hidden>
     <div class="modal-sheet">
+      <div class="sheet-handle"></div>
       <div class="modal-head">
         <div class="modal-title" id="simModalTitle">⏱️ 時間預覽／模擬旅途中</div>
-        <button class="modal-close" data-action="close-modal" data-modal="simModal" aria-label="關閉">×</button>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="simModal" aria-label="關閉">×</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:13.5px;color:var(--ink-soft);">
-          網站預設會依照<strong>即時日本時間（JST）</strong>自動隱藏或調暗已結束的行程，並把最靠近的行程高亮置頂。出發前你也可以點選下方情境，立即預覽旅途中的畫面效果：
+        <p style="font-size:13px;color:var(--ink-soft);">
+          網站預設依<strong>即時日本時間（JST）</strong>自動對焦最近日期並隱藏過去行程，出發前可點下方情境測試旅途畫面：
         </p>
         <div class="sim-preset-grid" id="simPresets"></div>
-        <form id="customSimForm" style="border-top:1.5px dashed var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-          <div style="font-size:13px;font-weight:800;">自訂模擬日期與時間（日本時間 JST）</div>
+        <form id="customSimForm" style="border-top:1.8px dashed var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:900;">自訂模擬日期與時間（日本時間 JST）</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="date" id="customSimDate" class="parking-input" style="flex:1;min-width:150px;padding:9px 11px;" min="2027-01-10" max="2027-01-26" />
-            <input type="time" id="customSimTime" class="parking-input" style="flex:1;min-width:120px;padding:9px 11px;" />
-            <button type="submit" class="action-btn btn-dir" style="background:var(--miffy-orange);">套用模擬</button>
+            <input type="date" id="customSimDate" class="nb-text-input" style="flex:1;min-width:145px;" min="2027-01-10" max="2027-01-26" />
+            <input type="time" id="customSimTime" class="nb-text-input" style="flex:1;min-width:115px;" />
+            <button type="submit" class="nb-pill-btn yellow" style="flex:0 0 auto;">套用模擬</button>
           </div>
         </form>
       </div>
